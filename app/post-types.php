@@ -199,26 +199,29 @@ add_action('init', function () {
 		'rewrite'       => ['slug' => 'realizacja', 'with_front' => false],
 	]);
 });
-
-// add_action('init', function () {
-// 	register_taxonomy('offer_category', ['offer'], [
-// 		'label'        => 'Kategorie ofert',
-// 		'labels'       => [
-// 			'name'              => 'Kategorie ofert',
-// 			'singular_name'     => 'Kategoria oferty',
-// 			'search_items'      => 'Szukaj kategorii',
-// 			'all_items'         => 'Wszystkie kategorie',
-// 			'parent_item'       => 'Kategoria nadrzędna',
-// 			'parent_item_colon' => 'Kategoria nadrzędna:',
-// 			'edit_item'         => 'Edytuj kategorię',
-// 			'update_item'       => 'Aktualizuj kategorię',
-// 			'add_new_item'      => 'Dodaj nową kategorię',
-// 			'new_item_name'     => 'Nazwa nowej kategorii',
-// 			'menu_name'         => 'Kategorie',
-// 		],
-// 		'hierarchical' => true,
-// 		'public'       => true,
-// 		'show_in_rest' => true,
-// 		'rewrite'      => ['slug' => 'kategoria-oferty', 'with_front' => false],
-// 	]);
-// });
+add_action('init', function () {
+	register_taxonomy('work_category', ['work'], [
+		'label' => 'Kategorie realizacji',
+		'labels' => [
+			'name' => 'Kategorie realizacji',
+			'singular_name' => 'Kategoria realizacji',
+			'search_items' => 'Szukaj kategorii',
+			'all_items' => 'Wszystkie kategorie',
+			'parent_item' => 'Kategoria nadrzędna',
+			'parent_item_colon' => 'Kategoria nadrzędna:',
+			'edit_item' => 'Edytuj kategorię',
+			'update_item' => 'Aktualizuj kategorię',
+			'add_new_item' => 'Dodaj nową kategorię',
+			'new_item_name' => 'Nazwa nowej kategorii',
+			'menu_name' => 'Kategorie',
+		],
+		'hierarchical' => true,
+		'public' => true,
+		'show_in_rest' => true,
+		'show_admin_column' => true,
+		'rewrite' => [
+			'slug' => 'kategoria-realizacji',
+			'with_front' => false,
+		],
+	]);
+});

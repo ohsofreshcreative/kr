@@ -189,34 +189,42 @@
 @import '../css/blocks/services.scss';
 @import '../css/blocks/newsletter.scss';
 @import '../css/blocks/offerings.scss';
-
-
-@import '../css/blocks/values.scss';
+@import '../css/blocks/quote.scss';
+@import '../css/blocks/mission.scss';
+@import '../css/blocks/experience.scss';
+@import '../css/blocks/approach.scss';
+@import '../css/blocks/impact.scss';
 @import '../css/blocks/content.scss';
 @import '../css/blocks/cta.scss';
-@import '../css/blocks/whyus.scss';
-@import '../css/blocks/logos.scss';
 @import '../css/blocks/reviews.scss';
 @import '../css/blocks/banner.scss';
+@import '../css/blocks/offers.scss';
+@import '../css/blocks/slider.scss';
+@import '../css/blocks/cards.scss';
+@import '../css/blocks/proces.scss';
+@import '../css/blocks/faq.scss';
+@import '../css/blocks/works.scss';
+@import '../css/blocks/overview.scss';
+@import '../css/blocks/split.scss';
+
+
+/*-- NOT USED ---*/
+@import '../css/blocks/values.scss';
+@import '../css/blocks/whyus.scss';
+@import '../css/blocks/logos.scss';
 @import '../css/blocks/product.scss';
 @import '../css/blocks/table.scss';
 @import '../css/blocks/products.scss';
-@import '../css/blocks/offers.scss';
 @import '../css/blocks/wysiwyg.scss';
 @import '../css/blocks/history.scss';
 @import '../css/blocks/checks.scss';
-@import '../css/blocks/slider.scss';
 @import '../css/blocks/map.scss';
 @import '../css/blocks/catalogues.scss';
 @import '../css/blocks/action.scss';
-/*-- NOT USED ---*/
 @import '../css/blocks/accordion.scss';
-@import '../css/blocks/cards.scss';
 @import '../css/blocks/category-posts.scss';
 @import '../css/blocks/contact.scss';
-@import '../css/blocks/faq.scss';
 @import '../css/blocks/image.scss';
 @import '../css/blocks/numbers.scss';
 @import '../css/blocks/overlap.scss';
-@import '../css/blocks/proces.scss';
 @import '../css/blocks/tabs.scss';

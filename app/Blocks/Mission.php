@@ -8,7 +8,7 @@ use App\Support\SectionClasses;
 
 class Mission extends Block
 {
-	public $name = 'Nasza misja';
+	public $name = 'Misja';
 	public $description = 'mission';
 	public $slug = 'mission';
 	public $category = 'formatting';
@@ -34,28 +34,25 @@ class Mission extends Block
 				'required' => 0,
 			])
 			->addAccordion('accordion1', [
-				'label' => 'Nasza misja',
+				'label' => 'Misja',
 				'open' => false,
 				'multi_expand' => true,
 			])
 			/*--- GROUP ---*/
 			->addTab('Elementy', ['placement' => 'top'])
 			->addGroup('g_mission', ['label' => ''])
+			->addText('title', ['label' => 'Tytuł'])
+			->addText('header', ['label' => 'Nagłówek'])
 			->addImage('image', [
 				'label' => 'Obraz',
 				'return_format' => 'array',
-				'preview_size' => 'thumbnail',
+				'preview_size' => 'medium',
 			])
-			->addFile('video', [
-				'label' => 'Wideo (w tle)',
-				'return_format' => 'url',
-			])
-			->addText('header', ['label' => 'Nagłówek'])
 			->addWysiwyg('txt', [
-				'label' => 'Treść',
-				'tabs' => 'all', // 'visual', 'text', 'all'
-				'toolbar' => 'full', // 'basic', 'full'
-				'media_upload' => true,
+				'label' => 'Treść opisu',
+				'tabs' => 'all',
+				'toolbar' => 'full',
+				'media_upload' => false,
 			])
 			->addLink('button', [
 				'label' => 'Przycisk',
@@ -100,6 +97,7 @@ class Mission extends Block
 					'section-brand' => 'Marki',
 					'section-gradient' => 'Gradient',
 					'section-dark' => 'Ciemne',
+					'section-lighter' => 'Jaśniejsze F0FAE6',
 				],
 				'default_value' => 'none',
 				'ui' => 0, // Ulepszony interfejs

@@ -59,11 +59,14 @@ class Banner extends Block
 				'label' => 'Przycisk #2',
 				'return_format' => 'array',
 			])
-			->addTrueFalse('shape', [
-				'label' => 'Kształt pod sekcją',
+			->addImage('icon_top', [
+				'label' => 'Icon Top',
+				'return_format' => 'array',
+				'preview_size' => 'thumbnail',
+			])
+			->addTrueFalse('bgshape', [
+				'label' => 'Kształt w tle',
 				'ui' => 1,
-				'ui_on_text' => 'Tak',
-				'ui_off_text' => 'Nie',
 			])
 			->endGroup()
 
@@ -126,28 +129,32 @@ class Banner extends Block
 	}
 
 	public function with(): array
-	{
-		$fields = [
-			'g_banner' => get_field('g_banner'),
+{
+    $g_banner = get_field('g_banner');
 
-			'section_id' => get_field('section_id'),
-			'section_class' => get_field('section_class'),
+    $fields = [
+        'g_banner' => $g_banner,
 
-			'flip' => (bool) get_field('flip'),
-			'wide' => (bool) get_field('wide'),
-			'nomt' => (bool) get_field('nomt'),
-			'gap' => (bool) get_field('gap'),
+        'section_id' => get_field('section_id'),
+        'section_class' => get_field('section_class'),
 
-			'background' => get_field('background') ?: 'none',
-		];
+        'bgshape' => !empty($g_banner['bgshape']),
 
-		$fields['sectionClass'] = SectionClasses::fromMap($fields, [
-			'flip' => 'order-flip',
-			'wide' => 'wide',
-			'nomt' => '!mt-0',
-			'gap' => 'wider-gap',
-		]);
+        'flip' => (bool) get_field('flip'),
+        'wide' => (bool) get_field('wide'),
+        'nomt' => (bool) get_field('nomt'),
+        'gap' => (bool) get_field('gap'),
 
-		return $fields;
-	}
+        'background' => get_field('background') ?: 'none',
+    ];
+
+    $fields['sectionClass'] = SectionClasses::fromMap($fields, [
+        'flip' => 'order-flip',
+        'wide' => 'wide',
+        'nomt' => '!mt-0',
+        'gap' => 'wider-gap',
+    ]);
+
+    return $fields;
+}
 }

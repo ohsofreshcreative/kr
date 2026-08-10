@@ -1,0 +1,43 @@
+.b-split {
+
+	p {
+		margin-bottom: 16px;
+	}
+
+	p:last-child {
+		margin-bottom: 0 !important;
+	}
+
+	.__text {
+		strong {
+			font-weight: 600;
+		}
+		ul {
+			margin-top: 16px;
+			margin-bottom: 24px;
+			list-style: none;
+			padding-left: 0;
+
+			&:last-child {
+				margin-bottom: 0;
+			}
+
+			li {
+				position: relative;
+				margin-bottom: 0.5em;
+				display: flex;
+				gap: 8px;
+				align-items: center;
+
+				&::before {
+					content: '';
+					width: 6px;
+					height: 6px;
+					border-radius: 9999px;
+					background-color: #5C7444;
+					flex-shrink: 0;
+				}
+			}
+		}
+	}
+}

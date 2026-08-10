@@ -3,7 +3,7 @@
     <div class="c-main relative z-10">
         <div class="grid grid-cols-1 lg:grid-cols-2 items-center gap-8 lg:gap-12 pt-20">
             <div class="text-left relative"> 
-                <img class="w-20 sm:w-28 lg:w-44 absolute -top-12 right-0 md:top-auto md:-bottom-8 md:right-4 lg:-top-16 lg:left-0 lg:right-auto z-10 pointer-events-none" src="/wp-content/uploads/2026/08/creativity.svg" />
+                <img class="w-20 sm:w-28 lg:w-44 absolute -top-12 right-0 md:top-auto md:-bottom-8 md:right-4 lg:-top-40 lg:-left-40 lg:right-auto z-10 pointer-events-none" src="/wp-content/uploads/2026/08/creativity.svg" />
 
                 @if(!empty($g_hero['title']))
                 <h1 data-gsap-element="header" class="text-h2 m-header">{!! $g_hero['title'] !!}</h1>

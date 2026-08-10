@@ -1,0 +1,120 @@
+.b-overview {
+    p {
+        margin-bottom: 16px;
+
+        &:last-child {
+            margin-bottom: 0 !important;
+        }
+    }
+
+    .__text {
+        strong {
+            font-weight: 600;
+        }
+
+        ul {
+            margin-top: 16px;
+            margin-bottom: 24px;
+            list-style: none;
+            padding-left: 0;
+
+            &:last-child {
+                margin-bottom: 0;
+            }
+
+            li {
+                position: relative;
+                margin-bottom: 0.5em;
+                display: flex;
+                gap: 8px;
+                align-items: center;
+
+                &::before {
+                    content: '';
+                    width: 6px;
+                    height: 6px;
+                    border-radius: 9999px;
+                    background-color: #5C7444;
+                    flex-shrink: 0;
+                }
+            }
+        }
+    }
+
+    .__goals {
+        .__text ul {
+            margin-top: 24px;
+
+            li {
+                position: relative;
+                font-size: 20px;
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                padding: 6px 0;
+                margin-bottom: 0;
+
+                &::before {
+                    content: '';
+                    display: block;
+                    width: 18px;
+                    height: 18px;
+                    background-image: url('@images/pointer.svg');
+                    background-size: contain;
+                    background-repeat: no-repeat;
+                    background-position: center;
+                    flex-shrink: 0;
+                    border-radius: 0;
+                    background-color: transparent;
+                }
+            }
+        }
+    }
+
+    .__results {
+        .__items {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .__item {
+            border-left: 2px solid #5C7444;
+            padding-left: 16px;
+
+            .__item-title {
+                margin-bottom: 4px;
+            }
+        }
+    }
+
+    .__box {
+        .__text {
+            ul {
+                list-style: none;
+                padding-left: 0;
+                margin: 0;
+
+                li {
+                    color: #fff;
+                    position: relative;
+                    margin-bottom: 0;
+                    display: flex;
+                    gap: 10px;
+                    align-items: center;
+                    padding: 8px 0;
+
+
+                    &::before {
+                        content: '';
+                        width: 5px;
+                        height: 5px;
+                        border-radius: 9999px;
+                        background-color: #A3C293;
+                        flex-shrink: 0;
+                    }
+                }
+            }
+        }
+    }
+}

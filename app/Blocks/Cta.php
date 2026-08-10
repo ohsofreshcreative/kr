@@ -8,157 +8,178 @@ use App\Support\SectionClasses;
 
 class Cta extends Block
 {
-	public $name = 'Wezwanie do działania';
-	public $description = 'cta';
-	public $slug = 'cta';
-	public $category = 'formatting';
-	public $icon = 'button';
-	public $keywords = ['cta'];
-	public $mode = 'edit';
-	public $supports = [
-		'align' => false,
-		'mode' => true,
-		'jsx' => true,
-	];
+    public $name = 'Wezwanie do działania';
+    public $description = 'cta';
+    public $slug = 'cta';
+    public $category = 'formatting';
+    public $icon = 'button';
+    public $keywords = ['cta'];
+    public $mode = 'edit';
+    public $supports = [
+        'align' => false,
+        'mode' => true,
+        'jsx' => true,
+    ];
 
-	public function fields()
-	{
-		$cta = new FieldsBuilder('cta');
+    public function fields()
+    {
+        $cta = new FieldsBuilder('cta');
 
-		$cta
-			->setLocation('block', '==', 'acf/cta') // ważne!
-			->addText('block-title', [
-				'label' => 'Tytuł',
-				'required' => 0,
-			])
-			->addAccordion('accordion1', [
-				'label' => 'Wezwanie do działania',
-				'open' => false,
-				'multi_expand' => true,
-			])
-			/*--- FIELDS ---*/
-			->addTab('Treść', ['placement' => 'top'])
-			->addMessage('Edycja', 'Tę zawartość edytujemy klikając w menu panelu administratora „Wezwanie do działania”.')
-			->addTrueFalse('form', [
-				'label' => 'Pokaż formularz',
-				'ui' => 1,
-				'ui_on_text' => 'Tak',
-				'ui_off_text' => 'Nie',
-			])
-			->addTrueFalse('content', [
-				'label' => 'Inna treść',
-				'instructions' => 'Włącz, aby nadpisać treść z ustawień globalnych',
-				'ui' => 1,
-				'ui_on_text' => 'Tak',
-				'ui_off_text' => 'Nie',
-			])
-			->addText('header', [
-				'label' => 'Nagłówek',
-				'conditional_logic' => [[['field' => 'content', 'operator' => '==', 'value' => '1']]],
-			])
-			->addWysiwyg('txt', [
-				'label' => 'Treść',
-				'tabs' => 'visual',
-				'toolbar' => 'basic',
-				'media_upload' => false,
-				'conditional_logic' => [[['field' => 'content', 'operator' => '==', 'value' => '1']]],
-			])
+        $cta
+            ->setLocation('block', '==', 'acf/cta')
+            ->addText('block-title', [
+                'label' => 'Tytuł bloku (podgląd w adminie)',
+                'required' => 0,
+            ])
+            ->addAccordion('accordion1', [
+                'label' => 'Wezwanie do działania',
+                'open' => false,
+                'multi_expand' => true,
+            ])
 
-			/*--- USTAWIENIA BLOKU ---*/
+            /*--- EDYCJA TREŚCI I WARIANTU ---*/
+            ->addTab('Treść i Wariant', ['placement' => 'top'])
+            ->addSelect('variant', [
+                'label' => 'Wariant lewego kafelka',
+                'choices' => [
+                    'default' => 'Wariant 1: Standardowy (Słuchawka w tle)',
+                    'contact' => 'Wariant 2: Osoba (Zdjęcie + Pigułki z danymi)',
+                ],
+                'default_value' => 'default',
+                'ui' => 1,
+            ])
+            ->addImage('person_avatar', [
+                'label' => 'Zdjęcie osoby',
+                'instructions' => 'Wybierz zdjęcie profilowe dla Wariantu 2',
+                'return_format' => 'array',
+                'preview_size' => 'thumbnail',
+                'conditional_logic' => [[['field' => 'variant', 'operator' => '==', 'value' => 'contact']]],
+            ])
 
-			->addTab('Ustawienia bloku', ['placement' => 'top'])
-			->addText('section_id', [
-				'label' => 'ID',
-			])
-			->addText('section_class', [
-				'label' => 'Dodatkowe klasy CSS',
-			])
-			->addTrueFalse('nolist', [
-				'label' => 'Brak punktatorów',
-				'ui' => 1,
-				'ui_on_text' => 'Tak',
-				'ui_off_text' => 'Nie',
-			])
-			->addTrueFalse('flip', [
-				'label' => 'Odwrotna kolejność',
-				'ui' => 1,
-				'ui_on_text' => 'Tak',
-				'ui_off_text' => 'Nie',
-			])
-			->addTrueFalse('wide', [
-				'label' => 'Szeroka kolumna',
-				'ui' => 1,
-				'ui_on_text' => 'Tak',
-				'ui_off_text' => 'Nie',
-			])
-			->addTrueFalse('nomt', [
-				'label' => 'Usunięcie marginesu górnego',
-				'ui' => 1,
-				'ui_on_text' => 'Tak',
-				'ui_off_text' => 'Nie',
-			])
-			->addTrueFalse('gap', [
-				'label' => 'Większy odstęp',
-				'ui' => 1,
-				'ui_on_text' => 'Tak',
-				'ui_off_text' => 'Nie',
-			])
-			->addSelect('background', [
-				'label' => 'Kolor tła',
-				'choices' => [
-					'none' => 'Brak (domyślne)',
-					'section-white' => 'Białe',
-					'section-light' => 'Jasne',
-					'section-gray' => 'Szare',
-					'section-brand' => 'Marki',
-					'section-gradient' => 'Gradient',
-					'section-dark' => 'Ciemne',
-				],
-				'default_value' => 'none',
-				'ui' => 0, // Ulepszony interfejs
-				'allow_null' => 0,
-			]);
+            ->addTrueFalse('content', [
+                'label' => 'Inna treść (nadpisz domyślną z Opcji)',
+                'instructions' => 'Włącz, aby wpisać własny nagłówek i treść dla tego konkretnego bloku',
+                'ui' => 1,
+                'ui_on_text' => 'Tak',
+                'ui_off_text' => 'Nie',
+            ])
+            ->addText('header', [
+                'label' => 'Dedykowany Nagłówek',
+                'conditional_logic' => [[['field' => 'content', 'operator' => '==', 'value' => '1']]],
+            ])
+            ->addWysiwyg('txt', [
+                'label' => 'Dedykowana Treść',
+                'tabs' => 'visual',
+                'toolbar' => 'basic',
+                'media_upload' => false,
+                'conditional_logic' => [[['field' => 'content', 'operator' => '==', 'value' => '1']]],
+            ])
 
-		return $cta;
-	}
+            ->addTrueFalse('form', [
+                'label' => 'Pokaż formularz po prawej',
+                'ui' => 1,
+                'default_value' => 1,
+                'ui_on_text' => 'Tak',
+                'ui_off_text' => 'Nie',
+            ])
 
-	public function with(): array
-	{
-		$g_octa = get_field('g_octa', 'option');
+            /*--- USTAWIENIA STYLU / SEKCJI ---*/
+            ->addTab('Ustawienia bloku', ['placement' => 'top'])
+            ->addText('section_id', [
+                'label' => 'ID sekcji',
+            ])
+            ->addText('section_class', [
+                'label' => 'Dodatkowe klasy CSS',
+            ])
+            ->addTrueFalse('nolist', [
+                'label' => 'Brak punktatorów',
+                'ui' => 1,
+                'ui_on_text' => 'Tak',
+                'ui_off_text' => 'Nie',
+            ])
+            ->addTrueFalse('flip', [
+                'label' => 'Odwrotna kolejność',
+                'ui' => 1,
+                'ui_on_text' => 'Tak',
+                'ui_off_text' => 'Nie',
+            ])
+            ->addTrueFalse('wide', [
+                'label' => 'Szeroka kolumna',
+                'ui' => 1,
+                'ui_on_text' => 'Tak',
+                'ui_off_text' => 'Nie',
+            ])
+            ->addTrueFalse('nomt', [
+                'label' => 'Usunięcie marginesu górnego',
+                'ui' => 1,
+                'ui_on_text' => 'Tak',
+                'ui_off_text' => 'Nie',
+            ])
+            ->addTrueFalse('gap', [
+                'label' => 'Większy odstęp',
+                'ui' => 1,
+                'ui_on_text' => 'Tak',
+                'ui_off_text' => 'Nie',
+            ])
+            ->addSelect('background', [
+                'label' => 'Kolor tła',
+                'choices' => [
+                    'none' => 'Brak (domyślne)',
+                    'section-white' => 'Białe',
+                    'section-light' => 'Jasne',
+                    'section-gray' => 'Szare',
+                    'section-brand' => 'Marki',
+                    'section-gradient' => 'Gradient',
+                    'section-dark' => 'Ciemne',
+                ],
+                'default_value' => 'none',
+                'ui' => 0,
+                'allow_null' => 0,
+            ]);
 
-		if ((bool) get_field('content')) {
-			if ($header = get_field('header')) {
-				$g_octa['header'] = $header;
-			}
-			if ($txt = get_field('txt')) {
-				$g_octa['txt'] = $txt;
-			}
-		}
+        return $cta;
+    }
 
-		$fields = [
-			'g_octa' => $g_octa,
-			'form' => (bool) get_field('form'),
+    public function with(): array
+    {
+        $g_octa = get_field('g_octa', 'option') ?: [];
 
-			'section_id' => get_field('section_id'),
-			'section_class' => get_field('section_class'),
+        // Nadpisywanie treści jeśli zaznaczono 'content'
+        if ((bool) get_field('content')) {
+            if ($header = get_field('header')) {
+                $g_octa['header'] = $header;
+            }
+            if ($txt = get_field('txt')) {
+                $g_octa['txt'] = $txt;
+            }
+        }
 
-			'flip' => (bool) get_field('flip'),
-			'wide' => (bool) get_field('wide'),
-			'nomt' => (bool) get_field('nomt'),
-			'gap' => (bool) get_field('gap'),
-			'nolist' => (bool) get_field('nolist'),
+        $fields = [
+            'g_octa' => $g_octa,
+            'form' => (bool) get_field('form'),
+            'variant' => get_field('variant') ?: 'default',
+            'person_avatar' => get_field('person_avatar'),
 
-			'background' => get_field('background') ?: 'none',
-		];
+            'section_id' => get_field('section_id'),
+            'section_class' => get_field('section_class'),
 
-		$fields['sectionClass'] = SectionClasses::fromMap($fields, [
-			'flip' => 'order-flip',
-			'wide' => 'wide',
-			'nomt' => '!mt-0',
-			'gap' => 'wider-gap',
-			'nolist' => 'no-list',
-		]);
+            'flip' => (bool) get_field('flip'),
+            'wide' => (bool) get_field('wide'),
+            'nomt' => (bool) get_field('nomt'),
+            'gap' => (bool) get_field('gap'),
+            'nolist' => (bool) get_field('nolist'),
 
-		return $fields;
-	}
+            'background' => get_field('background') ?: 'none',
+        ];
+
+        $fields['sectionClass'] = SectionClasses::fromMap($fields, [
+            'flip' => 'order-flip',
+            'wide' => 'wide',
+            'nomt' => '!mt-0',
+            'gap' => 'wider-gap',
+            'nolist' => 'no-list',
+        ]);
+
+        return $fields;
+    }
 }

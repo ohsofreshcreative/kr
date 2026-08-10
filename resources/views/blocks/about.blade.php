@@ -2,19 +2,19 @@
 <section
     data-gsap-anim="section"
     @if(!empty($section_id)) id="{{ $section_id }}" @endif
-    @class([ 'b-about relative -smt' ,
+    @class([ 'b-about relative ' ,
     $sectionClass=> filled($sectionClass),
     $section_class => filled($section_class),
     $background => filled($background) && $background !== 'none',
     ])>
 
     <div class="__wrapper c-main relative">
-        <div class="__col grid grid-cols-1 lg:grid-cols-2 items-center gap-10 lg:gap-16">
+        <div class="__col grid grid-cols-1 lg:grid-cols-2 items-center gap-10 lg:gap-14">
 
             @if (!empty($g_about['image']['url']))
             <div data-gsap-element="img" class="__img  relative">
                 <div class="absolute  -top-14 -right-14  w-28 h-28 rounded-full bg-primary-200 z-20 pointer-events-none"></div>
-
+<img src="/wp-content/uploads/2026/08/circle.svg" alt="" class="absolute -left-40 top-1/2 -translate-y-1/2 w-164  h-auto pointer-events-none z-0 ">
                 <figure class="w-full h-104 md:h-186 m-0 relative z-10 overflow-hidden radius-img ">
                     <picture class="w-full h-full">
                         <img class="w-full h-full object-cover " src="{{ $g_about['image']['url'] }}" alt="{{ $g_about['image']['alt'] ?? '' }}" loading="lazy">

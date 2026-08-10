@@ -43,5 +43,6 @@
         </div>
         @endif
     </div>
-	    <img class="w-80 w-250 -right-160 z-10 absolute pointer-events-none" src="/wp-content/uploads/2026/08/rk.svg" />
+<img class="absolute -right-210 top-1/2 -translate-y-1/2 w-400 h-full max-h-none pointer-events-none z-0" src="/wp-content/uploads/2026/08/rk.svg" />
+
 </section>

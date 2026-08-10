@@ -13,13 +13,12 @@
 
 			<div data-gsap-element="header" class="__wrapper  pb-10">
 				@if(!empty($title))
-				<span class="__title">{{ $title }}</>
+				<span class="__title">{{ $title }}</span>
 				@endif
 				@if(!empty($header))
 				<h3 class="text-h3">{{ $header }}</h3>
 				@endif
 			</div>
-
 
 			<div class="swiper reviews-swiper !overflow-visible relative z-20">
 				<div data-gsap-element="swiper" class="swiper-wrapper">
@@ -41,7 +40,15 @@
     </span>
 @endif
 									</div>
- <img class="ml-auto" src="/wp-content/uploads/2026/08/linkedin.svg" />
+@if(!empty($card['icon']))
+    @if($card['icon'] === 'linkedin')
+        <img class="ml-auto w-5 h-5 object-contain" src="/wp-content/uploads/2026/08/linkedin.svg" alt="LinkedIn" />
+    @elseif($card['icon'] === 'google')
+        <img class="ml-auto w-5 h-5 object-contain" src="/wp-content/uploads/2026/08/google.svg" alt="Google" />
+    @elseif($card['icon'] === 'facebook')
+        <img class="ml-auto w-5 h-5 object-contain" src="/wp-content/uploads/2026/08/facebook.svg" alt="Facebook" />
+    @endif
+@endif
 								</div>
 								<span class="text-sm text-primary-800">{{ $card['position'] }}</span>
 								@if(!empty($card['txt']))
@@ -56,20 +63,16 @@
 					@endforeach
 				</div>
 
-				<div data-gsap-element="arrows" class="w-full z-10 flex flex-col md:flex-row items-center pointer-events-none gap-4 mt-12">
-					<div class="flex items-center pointer-events-none gap-4 order-2 md:order-1">
-						<div class="__prev rounded-full bg-primary h-14 w-14 flex items-center justify-center pointer-events-auto cursor-pointer transition-all duration-400 shrink-0">
-								<x-icon.arrow-left class="__arrow text-white w-4" />
-
-							</svg>
-						</div>
-						<div class="__next rounded-full bg-primary h-14 w-14 flex items-center justify-center pointer-events-auto cursor-pointer transition-all duration-300 shrink-0">
-								<x-icon.arrow-right class="__arrow text-white w-4" />
-
-						</div>
-					</div>
-
-				</div>
+				<div data-gsap-element="arrows" class="w-full z-10 flex flex-col md:flex-row items-start md:items-center pointer-events-none gap-4 mt-12">
+    <div class="flex items-center pointer-events-none gap-4 order-2 md:order-1 justify-start">
+        <div class="__prev rounded-full bg-primary h-14 w-14 flex items-center justify-center pointer-events-auto cursor-pointer transition-all duration-400 shrink-0">
+            <x-icon.arrow-left class="__arrow text-white w-4" />
+        </div>
+        <div class="__next rounded-full bg-primary h-14 w-14 flex items-center justify-center pointer-events-auto cursor-pointer transition-all duration-300 shrink-0">
+            <x-icon.arrow-right class="__arrow text-white w-4" />
+        </div>
+    </div>
+</div>
 
 			</div>
 
@@ -94,5 +97,5 @@
 			</div>
 		</div>
 	</div>
-	    <img class="w-80 md:-left-60 -left-20 top-1/2 -translate-y-1/2  z-0 absolute pointer-events-none" src="/wp-content/uploads/2026/08/circle.svg" />
+	    <img class="w-140  -left-100 top-1/2 -translate-y-1/2  z-0 absolute pointer-events-none" src="/wp-content/uploads/2026/08/circle.svg" />
 </section>

@@ -23,7 +23,7 @@
 		@endif
 		<div class="w-full flex flex-col gap-8 md:gap-10">
 			@if (!empty($offer_items))
-			<div data-gsap-element="card" class="__category-card bg-white radius p-8 md:p-12 shadow-sm border border-primary-100/50 flex flex-col items-center text-center w-full">
+			<div data-gsap-element="card" class="__category-card bg-white radius p-8 md:p-12   flex flex-col items-center text-center w-full">
 				<h3 data-gsap-element="header" class="mb-10">Oferta dla firm</h3>
 				<div class="swiper offerings-swiper w-full overflow-hidden">
 					<div class="swiper-wrapper">
@@ -51,7 +51,7 @@
 			</div>
 			@endif
 			@if (!empty($private_items))
-			<div data-gsap-element="card" class="__category-card bg-white radius p-8 md:p-12 shadow-sm border border-primary-100/50 flex flex-col items-center text-center w-full">
+			<div data-gsap-element="card" class="__category-card bg-white radius p-8 md:p-12  flex flex-col items-center text-center w-full">
 				<h3 data-gsap-element="header" class="mb-10">Oferta dla klientów prywatnych</h3>
 				<div class="swiper offerings-swiper w-full overflow-hidden">
 					<div class="swiper-wrapper">

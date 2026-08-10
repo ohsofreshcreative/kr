@@ -13,7 +13,7 @@ class Effect extends Block
 	public $slug = 'effect';
 	public $category = 'formatting';
 	public $icon = 'images-alt';
-	public $keywords = ['tresc', 'effect',];
+	public $keywords = ['tresc', 'effect'];
 	public $mode = 'edit';
 	public $supports = [
 		'align' => false,
@@ -38,38 +38,95 @@ class Effect extends Block
 				'open' => false,
 				'multi_expand' => true,
 			])
+
+			/*--- ELEMENTY ---*/
+
 			->addTab('Elementy', ['placement' => 'top'])
-			->addMessage('Informacja', 'Sekcję "Efekty" edytujemy klikając w menu panelu administratora „Sekcja - Efekty".')
+
+			->addRelationship('selected_work_items', [
+				'label' => 'Wybrane realizacje',
+				'post_type' => [
+					'work',
+				],
+				'filters' => [
+					'search',
+				],
+				'return_format' => 'object',
+				'max' => 2,
+			])
+->addTrueFalse('show_excerpt', [
+    'label' => 'Pokazuj opis realizacji',
+    'ui' => 1,
+    'ui_on_text' => 'Tak',
+    'ui_off_text' => 'Nie',
+    'default_value' => 1,
+])
+			->addGroup('g_effect', [
+				'label' => '',
+			])
+
+				->addText('title', [
+					'label' => 'Tytuł',
+				])
+
+				->addText('header', [
+					'label' => 'Nagłówek',
+				])
+
+				->addWysiwyg('text', [
+					'label' => 'Opis',
+					'tabs' => 'all',
+					'toolbar' => 'full',
+					'media_upload' => true,
+				])
+
+				->addLink('button1', [
+					'label' => 'Przycisk',
+					'return_format' => 'array',
+				])
+
+			->endGroup()
 
 			/*--- USTAWIENIA BLOKU ---*/
 
 			->addTab('Ustawienia bloku', ['placement' => 'top'])
-			->addText('section_id', ['label' => 'ID'])
-			->addText('section_class', ['label' => 'Dodatkowe klasy CSS'])
+
+			->addText('section_id', [
+				'label' => 'ID',
+			])
+
+			->addText('section_class', [
+				'label' => 'Dodatkowe klasy CSS',
+			])
+
 			->addTrueFalse('flip', [
 				'label' => 'Odwrotna kolejność',
 				'ui' => 1,
 				'ui_on_text' => 'Tak',
 				'ui_off_text' => 'Nie',
 			])
+
 			->addTrueFalse('wide', [
 				'label' => 'Szeroka kolumna',
 				'ui' => 1,
 				'ui_on_text' => 'Tak',
 				'ui_off_text' => 'Nie',
 			])
+
 			->addTrueFalse('nomt', [
 				'label' => 'Usunięcie marginesu górnego',
 				'ui' => 1,
 				'ui_on_text' => 'Tak',
 				'ui_off_text' => 'Nie',
 			])
+
 			->addTrueFalse('gap', [
 				'label' => 'Większy odstęp',
 				'ui' => 1,
 				'ui_on_text' => 'Tak',
 				'ui_off_text' => 'Nie',
 			])
+
 			->addSelect('background', [
 				'label' => 'Kolor tła',
 				'choices' => [
@@ -89,33 +146,33 @@ class Effect extends Block
 		return $effect;
 	}
 
-public function with(): array
-{
+	public function with(): array
+	{
+		$fields = [
 
-	$fields = [
+			'g_effect' => get_field('g_effect'),
 
-		'g_effect' => get_field('g_effect', 'option'),
+			'selected_work_items' => get_field('selected_work_items'),
+'show_excerpt' => (bool) get_field('show_excerpt'),
+			'section_id' => get_field('section_id'),
+			'section_class' => get_field('section_class'),
 
-		'selected_work_items' => get_field(
-			'selected_work_items',
-			'option'
-		),
-		'section_id' => get_field('section_id'),
-		'section_class' => get_field('section_class'),
-		'flip' => (bool) get_field('flip'),
-		'wide' => (bool) get_field('wide'),
-		'nomt' => (bool) get_field('nomt'),
-		'gap' => (bool) get_field('gap'),
-		'background' => get_field('background') ?: 'none',
+			'flip' => (bool) get_field('flip'),
+			'wide' => (bool) get_field('wide'),
+			'nomt' => (bool) get_field('nomt'),
+			'gap' => (bool) get_field('gap'),
 
-	];
-	$fields['sectionClass'] = SectionClasses::fromMap($fields, [
-		'flip' => 'order-flip',
-		'wide' => 'wide',
-		'nomt' => '!mt-0',
-		'gap' => 'wider-gap',
-	]);
+			'background' => get_field('background') ?: 'none',
 
-	return $fields;
-}
+		];
+
+		$fields['sectionClass'] = SectionClasses::fromMap($fields, [
+			'flip' => 'order-flip',
+			'wide' => 'wide',
+			'nomt' => '!mt-0',
+			'gap' => 'wider-gap',
+		]);
+
+		return $fields;
+	}
 }
