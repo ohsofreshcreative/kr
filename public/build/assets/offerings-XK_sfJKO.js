@@ -1,0 +1,1 @@
+import{n as e,t}from"./app-BXe9TQof.js";document.querySelectorAll(`.offerings-swiper`).forEach(n=>{new e(n,{modules:[t],slidesPerView:1,spaceBetween:32,freeMode:!0,grabCursor:!0,breakpoints:{640:{slidesPerView:2,spaceBetween:32},1024:{slidesPerView:4,spaceBetween:32}}})});

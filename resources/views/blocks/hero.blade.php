@@ -1,9 +1,12 @@
+@if ($block->preview)
+	@include('blocks.previews.preview-hero')
+@else
 <!-- hero -->
 <section data-gsap-anim="section" @if(!empty($section_id)) id="{{ $section_id }}" @endif @class(['b-hero relative overflow-hidden', $sectionClass => filled($sectionClass), $section_class => filled($section_class)])>
     <div class="c-main relative z-10">
         <div class="grid grid-cols-1 lg:grid-cols-2 items-center gap-8 lg:gap-12 pt-20">
             <div class="text-left relative"> 
-                <img class="w-20 sm:w-28 lg:w-44 absolute -top-12 right-0 md:top-auto md:-bottom-8 md:right-4 lg:-top-40 lg:-left-40 lg:right-auto z-10 pointer-events-none" src="/wp-content/uploads/2026/08/creativity.svg" />
+                <img class="w-20 sm:w-28 lg:w-44 absolute -top-12 right-0 md:top-auto md:-bottom-8 md:right-4 lg:-top-40 lg:-left-40 lg:right-auto z-10 pointer-events-none" src="{{ get_template_directory_uri() }}/resources/images/creativity.svg" />
 
                 @if(!empty($g_hero['title']))
                 <h1 data-gsap-element="header" class="text-h2 m-header">{!! $g_hero['title'] !!}</h1>
@@ -45,5 +48,6 @@
         </div>
     </div>
 
-    <img class="w-80 lg:w-145 -left-44 -bottom-44 lg:-left-72 lg:-bottom-72 z-10 absolute pointer-events-none" src="/wp-content/uploads/2026/08/circle.svg" />
+    <img class="w-80 lg:w-145 -left-44 -bottom-44 lg:-left-72 lg:-bottom-72 z-10 absolute pointer-events-none" src="{{ get_template_directory_uri() }}/resources/images/circle.svg" />
 </section>
+@endif

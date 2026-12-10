@@ -1,3 +1,6 @@
+@if ($block->preview)
+	@include('blocks.previews.preview-offers')
+@else
 <!--- offers --->
 <section
     data-gsap-anim="section"
@@ -41,7 +44,7 @@
                     @foreach ($offer_items as $item)
                         <a href="{{ $item['url'] }}" class="group flex flex-col items-center justify-between h-full ">
                             <div class="flex flex-col items-center w-full">
-                                <div class="md:w-28 md:h-28 rounded-full bg-primary flex items-center justify-center p-4 mb-4 transition-transform duration-300 group-hover:scale-105">
+                                <div class="md:w-28 md:h-28 rounded-full bg-primary flex items-center justify-center p-4 mb-4">
                                     @if (!empty($item['icon_url']))
                                         <img src="{{ $item['icon_url'] }}" alt="{{ $item['icon_alt'] ?: $item['title'] }}" class="w-12 h-12 object-contain " />
   @else
@@ -56,7 +59,7 @@
                             </div>
 
                             <div class="mt-4 text-[#5B7047] group-hover:translate-x-1 transition-transform duration-300">
-                <img class="" src="/wp-content/uploads/2026/08/green-arrow.svg" />
+                <img class="" src="{{ get_template_directory_uri() }}/resources/images/green-arrow.svg" />
                             </div>
                         </a>
                     @endforeach
@@ -65,17 +68,17 @@
             @endif
 
             <!-- 2. KAFELEK: Oferta dla klientów indywidualnych (personal_items) -->
-                        @if (!empty($offer_items))
+            @if (!empty($personal_items))
             <div data-gsap-element="card" class="__category-card bg-white radius p-8 md:p-12 shadow-sm border border-primary-100/50 flex flex-col items-center text-center w-full">
                 <h3 data-gsap-element="header" class="mb-10">
                Oferta dla klientów prywatnych
                 </h3>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-y-12 gap-x-8 w-full items-start">
-                    @foreach ($offer_items as $item)
+                    @foreach ($personal_items as $item)
                         <a href="{{ $item['url'] }}" class="group flex flex-col items-center justify-between h-full ">
                             <div class="flex flex-col items-center w-full">
-                                <div class="md:w-28 md:h-28 rounded-full bg-primary flex items-center justify-center p-4 mb-4 transition-transform duration-300 group-hover:scale-105">
+                                <div class="md:w-28 md:h-28 rounded-full bg-primary flex items-center justify-center p-4 mb-4">
                                     @if (!empty($item['icon_url']))
                                         <img src="{{ $item['icon_url'] }}" alt="{{ $item['icon_alt'] ?: $item['title'] }}" class="w-12 h-12 object-contain " />
   @else
@@ -90,7 +93,7 @@
                             </div>
 
                             <div class="mt-4 text-[#5B7047] group-hover:translate-x-1 transition-transform duration-300">
-                <img class="" src="/wp-content/uploads/2026/08/green-arrow.svg" />
+                <img class="" src="{{ get_template_directory_uri() }}/resources/images/green-arrow.svg" />
                             </div>
                         </a>
                     @endforeach
@@ -115,3 +118,4 @@
 
     </div>
 </section>
+@endif

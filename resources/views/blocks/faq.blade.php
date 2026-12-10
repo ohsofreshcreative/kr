@@ -1,3 +1,6 @@
+@if ($block->preview)
+	@include('blocks.previews.preview-faq')
+@else
 <!--- faq --->
 <section
 	data-gsap-anim="section"
@@ -8,7 +11,7 @@
 	$background => filled($background) && $background !== 'none',
 	])>
 
-	<div class="__wrapper c-main grid grid-cols-1 md:grid-cols-2 md:gap-10 gap-2  items-center relative z-20 ">
+	<div class="__wrapper c-main grid grid-cols-1 md:grid-cols-2 md:gap-10 gap-2 relative z-20 ">
 
 		<img class="hidden md:block h-10 lg:h-14 left-1/2 -translate-x-1/2 -top-10  z-30 absolute pointer-events-none" src="/wp-content/uploads/2026/08/arrow-right.svg" alt="" />
 
@@ -24,18 +27,17 @@
 			</div>
 
 			@if (!empty($g_faq['image']))
-			<div data-gsap-element="img" class="__img hidden md:block mt-10 md:mt-auto relative w-[267px] h-[267px] self-start">
+			<div data-gsap-element="img" class="__img hidden md:block mt-10 md:mt-auto relative w-67 h-67 self-start">
 				<div class="absolute inset-0 bg-primary-800 rounded-full translate-x-3 translate-y-3 z-0"></div>
 
-				<div class="relative w-[267px] h-[267px] rounded-full overflow-hidden z-10">
+				<div class="relative w-67 h-67 rounded-full overflow-hidden z-10">
 					<img
 						class="w-full h-full object-cover"
 						src="{{ $g_faq['image']['url'] }}"
 						alt="{{ $g_faq['image']['alt'] ?? '' }}">
 
 					<div
-						class="absolute inset-0"
-						style="background: linear-gradient(150deg, rgba(238,255,219,0) 6.23%, rgba(122,158,86,.6) 65.85%);">
+						class="absolute inset-0 bg-linear-150 from-secondary/0 from-6% to-primary-400/60 to-66%">
 					</div>
 				</div>
 			</div>
@@ -47,13 +49,13 @@
 			<div class="tabs radius bg-white border border-primary-900 overflow-hidden transition-all duration-300">
 				<input class="tab-check hidden" type="checkbox" name="radio-a" id="check{{ $loop->index }}">
 
-				<label class="tabs-label flex items-center justify-between p-6 md:p-7 cursor-pointer select-none" for="check{{ $loop->index }}">
-					<p class="!text-h7 m-0 pr-4">{{ $item['title'] }}</p>
+				<label class="tabs-label flex items-center justify-between p-6 md:px-8 cursor-pointer select-none" for="check{{ $loop->index }}">
+					<p class="text-h7 font-header text-body m-0 pr-4">{{ $item['title'] }}</p>
 
 					<div class="flex items-center justify-center shrink-0">
-						<svg class="__arrow transition-transform duration-300 w-3 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 24" fill="none">
+						<svg class="__arrow text-third-900 transition-transform duration-300 w-3 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 24" fill="none">
 							<g clip-path="url(#clip0_71518_1099)">
-								<path d="M4.4912 18.1696C4.4912 17.6525 4.4912 17.0836 4.4912 16.5665C4.54299 12.016 4.64656 7.41366 4.69834 2.86308C4.69834 2.34597 4.69834 1.88057 4.75013 1.36346C4.80191 0.691217 4.95727 -0.13616 5.83762 0.0189732C6.20012 0.0706843 6.6144 0.846351 6.66618 1.31175C6.87332 5.13837 7.02868 8.91328 7.18404 12.7399C7.23582 13.619 7.18404 14.4981 7.6501 15.4289C8.27153 14.3947 8.78938 13.3087 9.46259 12.3262C9.7733 11.8608 10.5501 11.3437 11.0161 11.4471C11.9483 11.654 11.8447 12.6882 11.534 13.3087C10.1876 16.4114 8.84117 19.5658 7.23582 22.565C6.20012 24.4783 4.64656 24.4783 3.61085 22.565C2.21265 20.0312 1.17694 17.2905 0.0376676 14.6532C-0.117688 14.3429 0.244808 13.8258 0.348379 13.4122C0.762661 13.5673 1.38409 13.5673 1.59123 13.8775C2.10908 14.4981 2.41979 15.3255 2.83407 16.0494C3.24836 16.8251 3.66264 17.6008 4.07692 18.3247C4.18049 18.2213 4.33585 18.1696 4.4912 18.1696Z" fill="#0D0D0D" />
+								<path d="M4.4912 18.1696C4.4912 17.6525 4.4912 17.0836 4.4912 16.5665C4.54299 12.016 4.64656 7.41366 4.69834 2.86308C4.69834 2.34597 4.69834 1.88057 4.75013 1.36346C4.80191 0.691217 4.95727 -0.13616 5.83762 0.0189732C6.20012 0.0706843 6.6144 0.846351 6.66618 1.31175C6.87332 5.13837 7.02868 8.91328 7.18404 12.7399C7.23582 13.619 7.18404 14.4981 7.6501 15.4289C8.27153 14.3947 8.78938 13.3087 9.46259 12.3262C9.7733 11.8608 10.5501 11.3437 11.0161 11.4471C11.9483 11.654 11.8447 12.6882 11.534 13.3087C10.1876 16.4114 8.84117 19.5658 7.23582 22.565C6.20012 24.4783 4.64656 24.4783 3.61085 22.565C2.21265 20.0312 1.17694 17.2905 0.0376676 14.6532C-0.117688 14.3429 0.244808 13.8258 0.348379 13.4122C0.762661 13.5673 1.38409 13.5673 1.59123 13.8775C2.10908 14.4981 2.41979 15.3255 2.83407 16.0494C3.24836 16.8251 3.66264 17.6008 4.07692 18.3247C4.18049 18.2213 4.33585 18.1696 4.4912 18.1696Z" fill="currentColor" />
 							</g>
 							<defs>
 								<clipPath id="clip0_71518_1099">
@@ -72,13 +74,14 @@
 		</div>
 
 		@if (!empty($g_faq['image']))
-		<div class="__img md:hidden order-3 mt-10 relative w-[267px] h-[267px] mx-auto">
+		<div class="__img md:hidden order-3 mt-10 relative w-67 h-67 mx-auto">
 			<div class="absolute inset-0 bg-primary-800 rounded-full translate-x-3 translate-y-3 z-0"></div>
 
-			<img class="relative z-10 w-[267px] h-[267px] object-cover rounded-full" src="{{ $g_faq['image']['url'] }}" alt="{{ $g_faq['image']['alt'] ?? '' }}">
+			<img class="relative z-10 w-67 h-67 object-cover rounded-full" src="{{ $g_faq['image']['url'] }}" alt="{{ $g_faq['image']['alt'] ?? '' }}">
 		</div>
 		@endif
 
 	</div>
 
 </section>
+@endif

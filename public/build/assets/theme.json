@@ -1474,6 +1474,11 @@
           "color": "rgb(var(--p-hover))"
         },
         {
+          "name": "Primary (50)",
+          "slug": "primary-50",
+          "color": "rgb(var(--p-50))"
+        },
+        {
           "name": "Primary (100)",
           "slug": "primary-100",
           "color": "rgb(var(--p-100))"
@@ -1499,6 +1504,11 @@
           "color": "rgb(var(--p-500))"
         },
         {
+          "name": "Primary (600)",
+          "slug": "primary-600",
+          "color": "rgb(var(--p-600))"
+        },
+        {
           "name": "Primary (800)",
           "slug": "primary-800",
           "color": "rgb(var(--p-800))"
@@ -1507,6 +1517,11 @@
           "name": "Primary (900)",
           "slug": "primary-900",
           "color": "rgb(var(--p-900))"
+        },
+        {
+          "name": "Primary (Dark)",
+          "slug": "primary-dark",
+          "color": "rgb(var(--p-dark))"
         },
         {
           "name": "Secondary",
@@ -1549,9 +1564,34 @@
           "color": "rgb(var(--s-600))"
         },
         {
+          "name": "Secondary (700)",
+          "slug": "secondary-700",
+          "color": "rgb(var(--s-700))"
+        },
+        {
+          "name": "Secondary (900)",
+          "slug": "secondary-900",
+          "color": "rgb(var(--s-900))"
+        },
+        {
           "name": "Third",
           "slug": "third",
           "color": "rgb(var(--third))"
+        },
+        {
+          "name": "Third (200)",
+          "slug": "third-200",
+          "color": "rgb(var(--t-200))"
+        },
+        {
+          "name": "Third (300)",
+          "slug": "third-300",
+          "color": "rgb(var(--t-300))"
+        },
+        {
+          "name": "Third (900)",
+          "slug": "third-900",
+          "color": "rgb(var(--t-900))"
         },
         {
           "name": "Action",
@@ -1562,6 +1602,11 @@
           "name": "Brown",
           "slug": "brown",
           "color": "rgb(var(--brown))"
+        },
+        {
+          "name": "Background (Brand)",
+          "slug": "background-brand",
+          "color": "var(--bg-brand)"
         },
         {
           "name": "Primary (Light)",

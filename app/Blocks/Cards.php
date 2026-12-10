@@ -27,15 +27,6 @@ class Cards extends Block
 
 		$cards
 			->setLocation('block', '==', 'acf/cards') // ważne!
-			->addText('block-title', [
-				'label' => 'Tytuł',
-				'required' => 0,
-			])
-			->addAccordion('accordion1', [
-				'label' => 'Kafelki',
-				'open' => false,
-				'multi_expand' => true,
-			])
 			/*--- TAB #1 ---*/
 			->addTab('Treści', ['placement' => 'top'])
 			->addGroup('g_cards', ['label' => ''])
@@ -106,6 +97,16 @@ class Cards extends Block
 				'ui_on_text' => 'Tak',
 				'ui_off_text' => 'Nie',
 			])
+			->addSelect('layout', [
+				'label' => 'Układ',
+				'choices' => [
+					'grid3' => 'Siatka 3 kolumny — do lewej',
+					'center4' => '4 kolumny — wyśrodkowane',
+				],
+				'default_value' => 'grid3',
+				'ui' => 0,
+				'allow_null' => 0,
+			])
 			->addSelect('background', [
 				'label' => 'Kolor tła',
 				'choices' => [
@@ -117,6 +118,7 @@ class Cards extends Block
 					'section-brand' => 'Marki',
 					'section-gradient' => 'Gradient',
 					'section-dark' => 'Ciemne',
+					'section-dark-green' => 'Ciemna zieleń (18260C)',
 				],
 				'default_value' => 'none',
 				'ui' => 0, // Ulepszony interfejs
@@ -141,6 +143,7 @@ class Cards extends Block
 			'gap' => (bool) get_field('gap'),
 
 			'background' => get_field('background') ?: 'none',
+			'layout' => get_field('layout') ?: 'grid3',
 		];
 
 		$fields['sectionClass'] = SectionClasses::fromMap($fields, [

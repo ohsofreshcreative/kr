@@ -1,3 +1,6 @@
+@if ($block->preview)
+	@include('blocks.previews.preview-banner')
+@else
 <section
 	data-gsap-anim="section"
 	@if(!empty($section_id)) id="{{ $section_id }}" @endif
@@ -8,7 +11,7 @@
 	])
 	>
 	@if ($bgshape)
-	<img class="__bg-shape absolute inset-y-0 h-full -right-160 w-300 pointer-events-none z-10" src="/wp-content/uploads/2026/08/circle-white.svg"
+	<img class="__bg-shape absolute inset-y-0 h-full -right-160 w-300 pointer-events-none z-10" src="{{ get_template_directory_uri() }}/resources/images/circle-white.svg"
 				alt="" />
 	@endif
 
@@ -70,9 +73,10 @@
 
 <img
     class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 max-w-none w-[130%] sm:w-[110%] lg:w-[110%] h-auto pointer-events-none z-10"
-    src="/wp-content/uploads/2026/08/circle-white.svg"
+    src="{{ get_template_directory_uri() }}/resources/images/circle-white.svg"
     alt="" />
         </div>
     </div>
 @endif
 </section>
+@endif

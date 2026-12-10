@@ -1,3 +1,6 @@
+@if ($block->preview)
+	@include('blocks.previews.preview-approach')
+@else
 <!--- approach -->
 
 <section
@@ -10,7 +13,7 @@
 	])>
 	<img
 		class="absolute   w-160  -left-100 top-1/2 -translate-y-1/2  h-auto pointer-events-none z-0"
-		src="/wp-content/uploads/2026/08/circle.svg"
+		src="{{ get_template_directory_uri() }}/resources/images/circle.svg"
 		alt="" />
 	<div class="__wrapper c-main relative z-20">
 		<div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
@@ -56,3 +59,4 @@
 		</div>
 	</div>
 </section>
+@endif

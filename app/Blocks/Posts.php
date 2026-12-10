@@ -26,15 +26,6 @@ class Posts extends Block
 
 		$posts
 			->setLocation('block', '==', 'acf/posts') // ważne!
-			->addText('block-title', [
-				'label' => 'Tytuł bloku',
-				'required' => 0,
-			])
-			->addAccordion('accordion1', [
-				'label' => 'Baza wiedzy - Ostatnie wpisy',
-				'open' => true,
-				'multi_expand' => true,
-			])
 			/*--- FIELDS ---*/
 			->addTab('Treści', ['placement' => 'top'])
 			->addGroup('posts_settings', ['label' => ''])
@@ -129,6 +120,19 @@ class Posts extends Block
 				'ui' => 1,
 				'ui_on_text' => 'Tak',
 				'ui_off_text' => 'Nie',
+			])
+			->addSelect('background', [
+				'label' => 'Kolor tła',
+				'choices' => [
+					'section-soft-green' => 'Jasna zieleń (domyślne)',
+					'none' => 'Brak',
+					'section-white' => 'Białe',
+					'section-cream' => 'Kremowe',
+					'section-brand' => 'Marki',
+				],
+				'default_value' => 'section-soft-green',
+				'ui' => 0,
+				'allow_null' => 0,
 			]);
 
 		return $posts;
@@ -143,7 +147,7 @@ class Posts extends Block
 		// Get posts from the selected category
 		$args = [
 			'post_type' => 'post',
-			'posts_per_page' => 6,
+			'posts_per_page' => 3,
 			'post_status' => 'publish',
 			'orderby' => 'date',
 			'order' => 'DESC',
@@ -167,6 +171,7 @@ class Posts extends Block
 			'graybg' => get_field('graybg'),
 			'whitebg' => get_field('whitebg'),
 			'brandbg' => get_field('brandbg'),
+			'background' => get_field('background') ?: 'section-soft-green',
 		];
 	}
 }

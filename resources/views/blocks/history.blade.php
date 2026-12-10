@@ -1,3 +1,6 @@
+@if ($block->preview)
+	@include('blocks.previews.preview-history')
+@else
 <!--- history -->
 
 <section
@@ -80,3 +83,4 @@
 	</div>
 
 </section>
+@endif

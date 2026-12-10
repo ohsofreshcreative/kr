@@ -102,7 +102,6 @@ const initReviewsSwiper = (scope = document) => {
     };
 
     // ... (reszta kodu Swipera pozostaje bez zmian)
-	console.log(swiperEl);
     new Swiper(swiperEl, {
       modules: [Navigation, Pagination],
       slidesPerView: 1.2,
@@ -113,6 +112,7 @@ const initReviewsSwiper = (scope = document) => {
       breakpoints: {
         768: { slidesPerView: 2.5, spaceBetween: 24 },
         1024: { slidesPerView: 2.5, spaceBetween: 24 },
+        1280: { slidesPerView: 2.9, spaceBetween: 32 },
       },
       on: {
         init(swiper) { fixOffset(swiper); updateProgress(swiper); initReviewPopup(swiperEl); },

@@ -1,3 +1,6 @@
+@if ($block->preview)
+	@include('blocks.previews.preview-table')
+@else
 <!--- table --->
 
 <section
@@ -57,3 +60,4 @@
 	</div>
 
 </section>
+@endif

@@ -1,3 +1,6 @@
+@if ($block->preview)
+	@include('blocks.previews.preview-products')
+@else
 <!--- products -->
 
 <section
@@ -83,3 +86,4 @@
 	</script>
 
 </section>
+@endif

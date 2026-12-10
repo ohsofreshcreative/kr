@@ -5,7 +5,7 @@ $logo_footer = get_field('logo_footer', 'option');
 $footer_background = get_field('footer_background', 'option');
 @endphp
 
-<footer class="footer relative overflow-hidden text-white" style="background: linear-gradient(270deg, #18260C 0%, #12170E 100%);">
+<footer class="l-footer footer relative overflow-hidden text-white" style="background: linear-gradient(270deg, #18260C 0%, #12170E 100%);">
     
     <div class="absolute left-[122px] top-[113px] w-[88px] h-[88px] bg-cream opacity-10 blur-[25px] pointer-events-none"></div>
     <div class="absolute left-[857px] bottom-[171px] w-[88px] h-[88px] bg-secondary opacity-10 blur-[25px] pointer-events-none"></div>
@@ -68,7 +68,7 @@ $footer_background = get_field('footer_background', 'option');
 
         <img 
             class="absolute -right-60 -bottom-60  w-100 pointer-events-none opacity-90 z-0" 
-            src="/wp-content/uploads/2026/08/circle.svg" 
+            src="{{ get_template_directory_uri() }}/resources/images/circle.svg" 
             alt="dekoracja"
         />
     </div>

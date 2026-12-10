@@ -1,2 +1,7 @@
 .b-catalogues {
+	/* „Podgląd” — rozmiar text-h7, krój tekstu (Poppins) zamiast nagłówkowego */
+	.__preview {
+		font-family: var(--txt);
+		font-weight: 400;
+	}
 }

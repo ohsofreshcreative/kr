@@ -5,7 +5,7 @@ $category = !empty($categories) ? $categories[0] : null;
 <section data-gsap-anim="section" class="hero-blog bg-primary-900 relative overflow-hidden">
 
 	<img class="__bg-shape absolute -bottom-20 left-1/2 -translate-x-1/2 translate-y-1/2 w-160 sm:w-96 md:bottom-auto md:top-1/2 lg:-translate-y-1/2 md:left-auto md:-right-[40%] md:w-[1100px] md:max-w-none md:h-auto md:translate-x-0 pointer-events-none z-0"
-		src="/wp-content/uploads/2026/08/circle-white.svg"
+		src="{{ get_template_directory_uri() }}/resources/images/circle-white.svg"
 		alt="" />
 	<div class="__wrapper c-main relative z-10 -spt -smt -spb">
 		<div class="__content w-full pb-16 lg:pb-20">
@@ -37,7 +37,7 @@ $category = !empty($categories) ? $categories[0] : null;
 <div id="tresc" class="c-main __entry -smt grid grid-cols-1 lg:grid-cols-[300px_1fr] gap-8 lg:gap-12 items-start mb-20 relative">
 	<img
 		class="absolute top-1/2 -translate-y-1/2 -left-20 md:-left-40 lg:-left-90 w-150 lg:w-200 h-auto pointer-events-none z-0 opacity-20 lg:opacity-100 max-w-none"
-		src="/wp-content/uploads/2026/08/kr.svg"
+		src="{{ get_template_directory_uri() }}/resources/images/kr.svg"
 		alt="" />
 	@php
 	$author_id = get_the_author_meta('ID');

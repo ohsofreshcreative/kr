@@ -33,6 +33,16 @@ class PostCategory extends Field
 				'allow_null' => 1,
 				'multiple' => 0,
 				'allow_archives' => 0,
+			])
+			->addText('cta_header', [
+				'label' => 'Nagłówek CTA',
+				'instructions' => 'Puste = nagłówek z Opcji CTA (sekcja kontaktowa pod listą wpisów).',
+			])
+			->addWysiwyg('cta_txt', [
+				'label' => 'Tekst CTA',
+				'instructions' => 'Puste = tekst z Opcji CTA.',
+				'toolbar' => 'basic',
+				'media_upload' => 0,
 			]);
 
 		return [$postCategory];

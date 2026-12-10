@@ -29,13 +29,6 @@ class Services extends Block
 
 		$services
 			->setLocation('block', '==', 'acf/services')
-			->addText('block-title', [
-				'label' => 'Tytuł',
-			])
-			->addAccordion('accordion1', [
-				'label' => 'Oferta',
-				'open' => false,
-			])
 			->addTab('Elementy', [
 				'placement' => 'top'
 			])
@@ -150,7 +143,6 @@ class Services extends Block
 
 		$fields = [
 			'g_services' => get_field('g_services'),
-			'block_title' => get_field('block-title'),
 			'button' => get_field('button'),
 			'offer_items' => $this->formatItems($offers),
 			'private_items' => $this->formatItems($private),

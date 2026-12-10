@@ -1,3 +1,6 @@
+@if ($block->preview)
+	@include('blocks.previews.preview-mission')
+@else
 <!--- mission -->
 
 <section
@@ -23,13 +26,18 @@
 					{{ $g_mission['header'] }}
 				</h2>
 				@endif
+				@if(!empty($g_mission['list']))
+				<div data-gsap-element="txt" class="__txt mt-10 lg:mt-14">
+					{!! $g_mission['list'] !!}
+				</div>
+				@endif
 				<img
 					class="absolute  max-w-none w-160 md:-bottom-100 -bottom-120 h-auto pointer-events-none z-0"
-					src="/wp-content/uploads/2026/08/circle.svg"
+					src="{{ get_template_directory_uri() }}/resources/images/circle.svg"
 					alt="" />
 			</div>
 
-			<div class=" flex flex-col gap-8">
+			<div @class(['flex gap-8', 'flex-col' => empty($g_mission['image_after']), 'flex-col-reverse' => !empty($g_mission['image_after'])])>
 
 				@if(!empty($g_mission['image']['url']))
 				<div class="relative w-full">
@@ -53,3 +61,4 @@
 		</div>
 	</div>
 </section>
+@endif

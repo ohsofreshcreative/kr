@@ -29,15 +29,6 @@ class Impact extends Block
 
 		$impact
 			->setLocation('block', '==', 'acf/impact') // ważne!
-			->addText('block-title', [
-				'label' => 'Tytuł',
-				'required' => 0,
-			])
-			->addAccordion('accordion1', [
-				'label' => 'Korzyści - porównanie przed i po projekcie',
-				'open' => false,
-				'multi_expand' => true,
-			])
 			/*--- GROUP ---*/
 			->addTab('Elementy', ['placement' => 'top'])
 			->addGroup('g_impact', ['label' => ''])

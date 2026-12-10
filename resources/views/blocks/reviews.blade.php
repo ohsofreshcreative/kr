@@ -1,3 +1,6 @@
+@if ($block->preview)
+	@include('blocks.previews.preview-reviews')
+@else
 <!--- reviews -->
 
 <section
@@ -36,13 +39,13 @@
 										<b class="font-header text-h7">{{ $card['name'] }}</b>
 										@if(!empty($card['date']))
     <span class="text-sm text-gray-500 mt-1 block">
-        {{ date_i18n('d.m.Y', strtotime($card['date'])) }}
+        {{ date_i18n('j F Y', strtotime($card['date'])) }}
     </span>
 @endif
 									</div>
 @if(!empty($card['icon']))
     @if($card['icon'] === 'linkedin')
-        <img class="ml-auto w-5 h-5 object-contain" src="/wp-content/uploads/2026/08/linkedin.svg" alt="LinkedIn" />
+        <img class="ml-auto w-5 h-5 object-contain" src="{{ get_template_directory_uri() }}/resources/images/linkedin.svg" alt="LinkedIn" />
     @elseif($card['icon'] === 'google')
         <img class="ml-auto w-5 h-5 object-contain" src="/wp-content/uploads/2026/08/google.svg" alt="Google" />
     @elseif($card['icon'] === 'facebook')
@@ -54,7 +57,7 @@
 								@if(!empty($card['txt']))
 								<div class="review-content-wrapper">
 									<div class="__txt mt-4 line-clamp-4">{!! $card['txt'] !!}</div>
-									<button class="btn-more hidden  text-[#929292]  cursor-pointer mt-8">Czytaj więcej</button>
+									<button class="btn-more hidden  text-third-200  cursor-pointer mt-8">Czytaj więcej</button>
 								</div>
 								@endif
 							</div>
@@ -82,7 +85,7 @@
             </div> -->
 		</div>
 	</div>
-	<div id="review-popup" class="review-popup fixed inset-0 bg-black/50 bg-opacity-70 z-[999] flex items-center justify-center p-4 hidden">
+	<div id="review-popup" class="review-popup fixed inset-0 bg-black/50 bg-opacity-70 z-999 flex items-center justify-center p-4 hidden">
 		<div class="review-popup__content bg-white rounded-lg shadow-xl p-8 md:p-12 max-w-3xl w-full relative">
 			<button class="review-popup__close absolute top-4 right-4 text-gray-500 hover:text-gray-800 transition-colors">
 				<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -97,5 +100,6 @@
 			</div>
 		</div>
 	</div>
-	    <img class="w-140  -left-100 top-1/2 -translate-y-1/2  z-0 absolute pointer-events-none" src="/wp-content/uploads/2026/08/circle.svg" />
+	    <img class="w-140  -left-100 top-1/2 -translate-y-1/2  z-0 absolute pointer-events-none" src="{{ get_template_directory_uri() }}/resources/images/circle.svg" />
 </section>
+@endif

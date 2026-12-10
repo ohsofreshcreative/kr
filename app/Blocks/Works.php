@@ -29,15 +29,6 @@ class Works extends Block
 
 		$works
 			->setLocation('block', '==', 'acf/works')
-			->addText('block-title', [
-				'label' => 'Tytuł',
-				'required' => 0,
-			])
-			->addAccordion('accordion1', [
-				'label' => 'Realizacje',
-				'open' => false,
-				'multi_expand' => true,
-			])
 
 			->addTab('Elementy', ['placement' => 'top'])
 
@@ -208,7 +199,6 @@ class Works extends Block
 			'tabs' => $tabs,
 			'work_items' => $work_items,
 
-			'block_title' => get_field('block-title'),
 
 			'section_id' => get_field('section_id'),
 			'section_class' => get_field('section_class'),

@@ -1,3 +1,6 @@
+@if ($block->preview)
+	@include('blocks.previews.preview-catalogues')
+@else
 @php
 
 $groups = [];
@@ -29,22 +32,18 @@ $groups[] = [
 <section
     data-gsap-anim="section"
     @if(!empty($section_id)) id="{{ $section_id }}" @endif
-    @class([ 'b-catalogues relative -smt' ,
+    @class([ 'b-catalogues relative' ,
+    '-smt' => $layout !== 'list',
+    '-spt -spb' => $layout === 'list',
     $sectionClass=> filled($sectionClass),
     $section_class => filled($section_class),
     $background => filled($background) && $background !== 'none',
     ])>
 	<div class="__wrapper c-main relative">
 
-		<!-- <div class="relative grid grid-cols-1 lg:grid-cols-[1fr_2fr] items-center pt-30">
-			<div class="__content">
-				<h2 data-gsap-element="header" class="m-header">{{ strip_tags($g_catalogues['header'] ?? '') }}</h2>
-				<p data-gsap-element="txt">{!! $g_catalogues['text'] ?? '' !!}</p>
-			</div>
-		</div> -->
-
 		@if (!empty($groups))
 
+		@if (count($groups) > 1)
 		<div class="__group-nav flex flex-wrap gap-4 pb-4">
 			@foreach ($groups as $group)
 			<x-button
@@ -56,6 +55,42 @@ $groups[] = [
 			</x-button>
 			@endforeach
 		</div>
+		@endif
+
+		@if ($layout === 'list')
+		{{-- Układ listy (Figma „Certyfikaty” 71750:6703): nagłówek + wiersze „nazwa · Podgląd · oko” --}}
+		<div class="flex flex-col gap-20">
+			@foreach ($groups as $group)
+			<div class="__group" id="{{ $group['slug'] }}">
+				<h2 data-gsap-element="header" class="text-h4 m-0 mb-12">{{ $group['title'] }}</h2>
+
+				@if (!empty($group['items']))
+				<ul class="__list flex flex-col gap-6 m-0 p-0 list-none">
+					@foreach ($group['items'] as $item)
+					<li data-gsap-element="item">
+						@if ($item['file_url'])
+						<a href="{{ $item['file_url'] }}" target="_blank" rel="noopener" class="__row group flex items-center justify-between gap-6 min-h-20 bg-white border border-primary-300 radius px-8 py-4 transition-colors hover:border-primary">
+						@else
+						<div class="__row flex items-center justify-between gap-6 min-h-20 bg-white border border-primary-300 radius px-8 py-4">
+						@endif
+							<span class="text-h7 text-body">{{ $item['title'] }}</span>
+							<span class="flex items-center gap-4 shrink-0">
+								<span class="__preview text-h7 text-body">Podgląd</span>
+								<img class="w-12 h-12 transition-transform group-hover:scale-110" src="{{ get_template_directory_uri() }}/resources/images/eye.svg" alt="" />
+							</span>
+						@if ($item['file_url'])
+						</a>
+						@else
+						</div>
+						@endif
+					</li>
+					@endforeach
+				</ul>
+				@endif
+			</div>
+			@endforeach
+		</div>
+		@else
 
 		@foreach ($groups as $group)
 		<div class="__group pt-10" id="{{ $group['slug'] }}">
@@ -78,8 +113,10 @@ $groups[] = [
 			@endif
 		</div>
 		@endforeach
+		@endif
 
 		@endif
 
 	</div>
 </section>
+@endif

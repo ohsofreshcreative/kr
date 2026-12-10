@@ -1,3 +1,6 @@
+@if ($block->preview)
+	@include('blocks.previews.preview-action')
+@else
 <!--- action -->
 
 <section
@@ -43,3 +46,4 @@
 		</div>
 
 </section>
+@endif

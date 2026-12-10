@@ -29,15 +29,6 @@ class Effect extends Block
 
 		$effect
 			->setLocation('block', '==', 'acf/effect')
-			->addText('block-title', [
-				'label' => 'Tytuł',
-				'required' => 0,
-			])
-			->addAccordion('accordion1', [
-				'label' => 'Efekty',
-				'open' => false,
-				'multi_expand' => true,
-			])
 
 			/*--- ELEMENTY ---*/
 
@@ -148,12 +139,28 @@ class Effect extends Block
 
 	public function with(): array
 	{
+		$works = get_field('selected_work_items');
+
+		// Brak ręcznie wybranych realizacji — pokaż 2 najnowsze opublikowane.
+		if (empty($works)) {
+			$query = new \WP_Query([
+				'post_type' => 'work',
+				'posts_per_page' => 2,
+				'post_status' => 'publish',
+				'orderby' => ['menu_order' => 'ASC', 'date' => 'DESC'],
+				'no_found_rows' => true,
+			]);
+
+			$works = $query->posts;
+			wp_reset_postdata();
+		}
+
 		$fields = [
 
 			'g_effect' => get_field('g_effect'),
 
-			'selected_work_items' => get_field('selected_work_items'),
-'show_excerpt' => (bool) get_field('show_excerpt'),
+			'selected_work_items' => $works,
+			'show_excerpt' => (bool) get_field('show_excerpt'),
 			'section_id' => get_field('section_id'),
 			'section_class' => get_field('section_class'),
 

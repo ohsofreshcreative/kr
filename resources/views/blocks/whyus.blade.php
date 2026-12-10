@@ -1,3 +1,6 @@
+@if ($block->preview)
+	@include('blocks.previews.preview-whyus')
+@else
 <!--- whyus -->
 
 <section
@@ -104,3 +107,4 @@
 	</div>
 
 </section>
+@endif

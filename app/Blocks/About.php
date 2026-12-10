@@ -29,17 +29,38 @@ class About extends Block
 
 		$about
 			->setLocation('block', '==', 'acf/about')
-			->addText('block-title', [
-				'label' => 'Tytuł',
-				'required' => 0,
-			])
-			->addAccordion('accordion1', [
-				'label' => 'O mnie',
-				'open' => false,
-				'multi_expand' => true,
-			])
 			->addTab('Elementy', ['placement' => 'top'])
 			->addMessage('Informacja', 'Sekcję "O mnie" edytujemy klikając w menu panelu administratora „Sekcja - O mnie".')
+
+			->addTrueFalse('content', [
+				'label' => 'Inna treść (nadpisz domyślną z Opcji)',
+				'instructions' => 'Włącz, aby wpisać własną treść dla tego konkretnego bloku. Puste pola pozostają z Opcji.',
+				'ui' => 1,
+				'ui_on_text' => 'Tak',
+				'ui_off_text' => 'Nie',
+			])
+			->addGroup('g_about', [
+				'label' => 'Dedykowana treść',
+				'conditional_logic' => [[['field' => 'content', 'operator' => '==', 'value' => '1']]],
+			])
+				->addImage('image', [
+					'label' => 'Obraz',
+					'return_format' => 'array',
+					'preview_size' => 'thumbnail',
+				])
+				->addText('title', ['label' => 'Tytuł'])
+				->addText('header', ['label' => 'Nagłówek'])
+				->addWysiwyg('text', [
+					'label' => 'Treść',
+					'tabs' => 'all',
+					'toolbar' => 'full',
+					'media_upload' => false,
+				])
+				->addLink('button1', [
+					'label' => 'Przycisk #1',
+					'return_format' => 'array',
+				])
+			->endGroup()
 
 			/*--- USTAWIENIA BLOKU ---*/
 
@@ -91,9 +112,20 @@ class About extends Block
 
 public function with(): array
 {
+	$g_about = get_field('g_about', 'option') ?: [];
+
+	// Nadpisywanie treści z Opcji niepustymi polami bloku, jeśli zaznaczono 'content'.
+	if ((bool) get_field('content')) {
+		foreach ((array) get_field('g_about') as $key => $value) {
+			if (!empty($value)) {
+				$g_about[$key] = $value;
+			}
+		}
+	}
+
 	$fields = [
 
-		'g_about' => get_field('g_about', 'option'),
+		'g_about' => $g_about,
 
 		'section_id' => get_field('section_id'),
 		'section_class' => get_field('section_class'),

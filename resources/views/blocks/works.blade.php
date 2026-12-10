@@ -1,3 +1,6 @@
+@if ($block->preview)
+	@include('blocks.previews.preview-works')
+@else
 <!--- works --->
 
 <section
@@ -77,3 +80,4 @@
 		</div>
 	</div>
 </section>
+@endif

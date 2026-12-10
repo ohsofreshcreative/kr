@@ -1,3 +1,6 @@
+@if ($block->preview)
+	@include('blocks.previews.preview-proces')
+@else
 <!-- proces -->
 <section
 	data-gsap-anim="section"
@@ -28,12 +31,12 @@
 					@endif
 				</div>
 			</div>
-			<div class="w-full z-10 relative flex flex-col gap-5 md:gap-6">
+			<div class="w-full z-10 relative flex flex-col gap-6 lg:gap-16 lg:pt-12">
 				@if(!empty($r_proces))
 				@foreach($r_proces as $index => $card)
 				<div
 					data-gsap-element="stagger"
-					@class([ 'w-full p-6 md:p-8 border border-primary-400 border-dashed radius flex flex-col justify-between gap-6 min-h-[160px]' ,
+					@class([ 'w-full p-6 md:p-8 radius flex flex-col justify-between gap-8 md:gap-12' ,
 					$card['card_background'] ?? 'bg-white' ,
 					])>
 
@@ -44,12 +47,12 @@
 						</h3>
 						@if(!empty($card['card_image']))
 						<div class="shrink-0">
-							<img src="{{ $card['card_image']['url'] }}" alt="{{ $card['card_image']['alt'] ?? '' }}" class="w-12 h-auto object-contain">
+							<img src="{{ $card['card_image']['url'] }}" alt="{{ $card['card_image']['alt'] ?? '' }}" class="w-12 h-12 object-contain">
 						</div>
 						@endif
 					</div>
 					@if(!empty($card['card_text']))
-					<p class="mt-12">
+					<p>
 						{{ $card['card_text'] }}
 					</p>
 					@endif
@@ -59,5 +62,6 @@
 			</div>
 		</div>
 	</div>
-	<img class=" w-250 top-50 md:-left-110 -left-180  z-10 absolute pointer-events-none inset-0 opacity-20" src="/wp-content/uploads/2026/08/kr.svg" />
+	<img class=" w-250 top-50 md:-left-110 -left-180  z-10 absolute pointer-events-none inset-0" src="{{ get_template_directory_uri() }}/resources/images/kr.svg" />
 </section>
+@endif

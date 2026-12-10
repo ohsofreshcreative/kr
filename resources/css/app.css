@@ -206,6 +206,10 @@
 @import '../css/blocks/works.scss';
 @import '../css/blocks/overview.scss';
 @import '../css/blocks/split.scss';
+@import '../css/sections/header.scss';
+@import '../css/sections/footer.scss';
+@import '../css/sections/single-work.scss';
+@import '../css/sections/single-post.scss';
 
 
 /*-- NOT USED ---*/

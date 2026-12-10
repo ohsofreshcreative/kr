@@ -1,3 +1,6 @@
+@if ($block->preview)
+	@include('blocks.previews.preview-split')
+@else
 <!--- split --->
 
 <section
@@ -25,3 +28,4 @@
         @endif
     </div>
 </section>
+@endif

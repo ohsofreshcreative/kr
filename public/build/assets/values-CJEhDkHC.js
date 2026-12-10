@@ -1,0 +1,1 @@
+import{t as e}from"./navigation-CpaeNsKx.js";import{n as t}from"./app-BXe9TQof.js";(()=>{let n=document.querySelectorAll(`.values-swiper`);n.length&&n.forEach(n=>{new t(n,{modules:[e],grabCursor:!0,slidesPerView:`auto`,spaceBetween:24,navigation:{prevEl:n.closest(`section`).querySelector(`.__prev`),nextEl:n.closest(`section`).querySelector(`.__next`)}})})})();

@@ -1,3 +1,6 @@
+@if ($block->preview)
+	@include('blocks.previews.preview-slider')
+@else
 <!--- slider --->
 <section
 	data-gsap-anim="section"
@@ -7,10 +10,10 @@
 	$section_class => filled($section_class),
 	$background => filled($background) && $background !== 'none',
 	])>
-	<img class="w-140  -left-100 top-1/2 -translate-y-1/2  z-0 absolute pointer-events-none" src="/wp-content/uploads/2026/08/circle.svg" />
-	<div class="c-main section-py relative z-10">
-		<div class="__wrapper relative z-20 grid grid-cols-1 lg:grid-cols-[7fr_3fr] gap-8 lg:gap-12 mb-12 items-end">
-			<div>
+	<img class="w-140  -left-100 top-1/2 -translate-y-1/2  z-0 absolute pointer-events-none" src="{{ get_template_directory_uri() }}/resources/images/circle.svg" alt="" />
+	<div @class(['c-main relative z-10', 'section-py' => blank($background) || $background === 'none'])>
+		<div class="__wrapper relative z-20 grid grid-cols-1 lg:grid-cols-5 gap-8 lg:gap-12 mb-12 items-end">
+			<div class="lg:col-span-3">
 				@if (!empty($title))
 				<span class="__title">{{ $title }}</span>
 				@endif
@@ -19,7 +22,7 @@
 				@endif
 			</div>
 			@if (!empty($text))
-			<div>
+			<div class="lg:col-span-2">
 				{!! $text !!}
 			</div>
 			@endif
@@ -28,18 +31,18 @@
 			<div class="swiper-wrapper">
 				@foreach ($slides as $slide)
 				<div class="swiper-slide !h-auto">
-					<div class="bg-secondary py-8 px-6 radius h-full flex flex-col justify-between transition-transform duration-300">
+					<div class="bg-secondary py-8 px-6 lg:py-12 lg:px-8 radius h-full lg:min-h-84 flex flex-col justify-between gap-10 transition-transform duration-300">
 						<div>
-							<h3 class="text-h6 mb-4">{{ $slide['title'] }}</h3>
+							<h3 class="text-h6 text-body mb-4">{{ $slide['title'] }}</h3>
 							@if (!empty($slide['excerpt']))
-							<p class=" mb-16">{{ $slide['excerpt'] }}</p>
+							<p class="text-black">{{ $slide['excerpt'] }}</p>
 							@endif
 						</div>
-						<div class="mt-auto pt-16">
-							<a href="{{ $slide['url'] ?? '#' }}" class="inline-flex items-center justify-between gap-4 bg-white  font-medium px-4 py-2 rounded-[4px] ">
-								<span class="text-sm">Sprawdź szczegóły</span>
-								<span class="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-									<svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+						<div class="mt-auto">
+							<a href="{{ $slide['url'] ?? '#' }}" class="group inline-flex items-center justify-between gap-4 bg-white text-body font-medium pl-6 pr-2 py-2 rounded-full">
+								<span>Sprawdź szczegóły</span>
+								<span class="w-12 h-12 rounded-full bg-primary text-white flex items-center justify-center">
+									<svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 transition-transform duration-300 group-hover:rotate-45" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 										<line x1="7" y1="17" x2="17" y2="7"></line>
 										<polyline points="7 7 17 7 17 17"></polyline>
 									</svg>
@@ -50,13 +53,13 @@
 				</div>
 				@endforeach
 			</div>
-			<div data-gsap-element="arrows" class="flex items-center gap-3 mt-10">
-				<button aria-label="Poprzedni slajd" class="__prev rounded-full bg-[#C3D3B5] hover:bg-[#A3B893] text-white h-12 w-12 flex items-center justify-center cursor-pointer transition-colors duration-300 shrink-0">
+			<div data-gsap-element="arrows" class="flex items-center gap-4 mt-12">
+				<button aria-label="Poprzedni slajd" class="__prev rounded-full bg-secondary-600 hover:bg-secondary-700 text-white h-14 w-14 flex items-center justify-center cursor-pointer transition-colors duration-300 shrink-0">
 					<svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
 						<path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
 					</svg>
 				</button>
-				<button aria-label="Następny slajd" class="__next rounded-full bg-[#4A633B] hover:bg-[#3B502F] text-white h-12 w-12 flex items-center justify-center cursor-pointer transition-colors duration-300 shrink-0">
+				<button aria-label="Następny slajd" class="__next rounded-full bg-primary hover:bg-primary-600 text-white h-14 w-14 flex items-center justify-center cursor-pointer transition-colors duration-300 shrink-0">
 					<svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
 						<path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
 					</svg>
@@ -65,3 +68,4 @@
 		</div>
 	</div>
 </section>
+@endif

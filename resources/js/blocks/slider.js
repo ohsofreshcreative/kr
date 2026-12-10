@@ -44,6 +44,9 @@ new Swiper(slider, {
     1024: {
       slidesPerView: 3.3, 
     },
+    1280: {
+      slidesPerView: 2.9,
+    },
   },
       navigation: {
         nextEl: slider.querySelector('.__next'),

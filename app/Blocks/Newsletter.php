@@ -29,15 +29,6 @@ class Newsletter extends Block
 
         $newsletter
             ->setLocation('block', '==', 'acf/newsletter')
-            ->addText('block-title', [
-                'label' => 'Tytuł',
-                'required' => 0,
-            ])
-            ->addAccordion('accordion1', [
-                'label' => 'Newsletter',
-                'open' => false,
-                'multi_expand' => true,
-            ])
             /*--- GROUP ---*/
             ->addTab('Elementy', ['placement' => 'top'])
             ->addGroup('g_newsletter', ['label' => ''])

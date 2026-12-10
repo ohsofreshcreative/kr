@@ -51,3 +51,12 @@
 		transform: scale(1);
 	}
 }
+
+/* Nieaktywna strzałka slidera (Figma: jasne koło, gdy nie można przewinąć) */
+.b-reviews {
+	.__prev.swiper-button-disabled,
+	.__next.swiper-button-disabled {
+		background: var(--color-secondary-600);
+		cursor: default;
+	}
+}

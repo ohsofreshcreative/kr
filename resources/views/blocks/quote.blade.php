@@ -1,3 +1,6 @@
+@if ($block->preview)
+	@include('blocks.previews.preview-quote')
+@else
 <!--- quote -->
 
 <section
@@ -9,7 +12,7 @@
 	$background => filled($background) && $background !== 'none',
 	])>
 
-	<img class="h-120 hidden lg:block -right-70 top-1/2 -translate-y-1/2 z-0 absolute pointer-events-none opacity-20 " src="/wp-content/uploads/2026/08/rk.svg" alt="" />
+	<img class="h-120 hidden lg:block -right-70 top-1/2 -translate-y-1/2 z-0 absolute pointer-events-none opacity-20 " src="{{ get_template_directory_uri() }}/resources/images/rk.svg" alt="" />
 
 <div class="__wrapper c-main relative z-10 pt-10 lg:pt-0">
     <div class="relative ">
@@ -21,3 +24,4 @@
     </div>
 </div>
 </section>
+@endif

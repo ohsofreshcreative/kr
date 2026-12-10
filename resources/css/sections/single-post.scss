@@ -1,0 +1,114 @@
+/* !SINGLE - WPIS BLOGA — treść w partials/content-single-post (frame „Blog - single”).
+   Uzupełnia układ .single-post .__entry .__content-body z variables.scss. */
+
+.single-post .__post-entry .__content-body {
+	grid-template-columns: 1fr 2fr; /* Figma: 296 px nagłówki / 625 px treść */
+	column-gap: calc(var(--spacing) * 8);
+	row-gap: 0;
+	grid-auto-flow: row; /* bez „dense” — h2 zostaje w wierszu swojego pierwszego akapitu */
+
+	/* Sekcje co 80 px (h2 i pierwszy element obok niego), akapity sekcji co 16 px */
+	> * + h2,
+	> * + h2 + p,
+	> * + h2 + ul,
+	> * + h2 + ol {
+		margin-top: calc(var(--spacing) * 20) !important;
+	}
+
+	> p + p,
+	> p + ul,
+	> p + ol {
+		margin-top: calc(var(--spacing) * 4) !important;
+	}
+
+	> p:first-child + h2,
+	> p:first-child + h2 + p {
+		margin-top: calc(var(--spacing) * 12) !important;
+	}
+
+	/* Nagłówek sekcji z dwoma elementami w kolumnie 2 (akapit + akapit/lista) zajmuje 2 wiersze,
+	   żeby wysoki h2 nie odsuwał drugiego elementu w dół */
+	> h2:has(+ p + p),
+	> h2:has(+ p + ul),
+	> h2:has(+ p + ol) {
+		grid-row: span 2;
+	}
+
+	> ul,
+	> ol {
+		grid-column: 2;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	/* „Co możesz zrobić?” — kropki primary */
+	> ul {
+		display: flex;
+		flex-direction: column;
+		gap: calc(var(--spacing) * 3);
+
+		li {
+			position: relative;
+			padding-left: calc(var(--spacing) * 3.5);
+			font-size: var(--text-sm);
+
+			&::before {
+				content: '';
+				position: absolute;
+				left: 0;
+				top: calc(var(--spacing) * 2);
+				width: calc(var(--spacing) * 1.5);
+				height: calc(var(--spacing) * 1.5);
+				border-radius: 50%;
+				background: var(--color-primary);
+			}
+		}
+	}
+
+	/* „7 sygnałów” — numerowane karty */
+	> ol {
+		counter-reset: sign;
+		display: flex;
+		flex-direction: column;
+		gap: calc(var(--spacing) * 4);
+
+		li {
+			counter-increment: sign;
+			background: var(--color-secondary);
+			border-radius: var(--radius);
+			padding: calc(var(--spacing) * 6);
+			font-size: var(--text-sm);
+
+			strong {
+				display: block;
+				margin-bottom: calc(var(--spacing) * 2);
+				font-family: var(--header);
+				font-weight: 500;
+				font-size: clamp(20px, 1.5vw, 24px); /* = text-h6 */
+				line-height: 1.4;
+
+				&::before {
+					content: counter(sign) '. ';
+				}
+			}
+
+			br {
+				display: none;
+			}
+		}
+	}
+}
+
+@media (max-width: 1024px) {
+	.single-post .__post-entry .__content-body {
+		> ul,
+		> ol {
+			grid-column: 1 !important;
+		}
+
+		> h2 {
+			grid-row: auto !important;
+		}
+	}
+}

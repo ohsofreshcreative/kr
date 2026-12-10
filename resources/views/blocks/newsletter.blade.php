@@ -1,3 +1,6 @@
+@if ($block->preview)
+	@include('blocks.previews.preview-newsletter')
+@else
 <!-- newsletter  -->
 <section
 	data-gsap-anim="section"
@@ -45,3 +48,4 @@
 		</div>
 	</div>
 </section>
+@endif

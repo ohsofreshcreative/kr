@@ -31,16 +31,7 @@ class Overview extends Block
 		$overview
 			->setLocation('block', '==', 'acf/overview')
 
-			->addText('block-title', [
-				'label' => 'Tytuł',
-				'required' => 0,
-			])
 
-			->addAccordion('accordion1', [
-				'label' => 'Case study',
-				'open' => false,
-				'multi_expand' => true,
-			])
 
 			/*--- TAB #1 ---*/
 			->addTab('Wyzwanie', ['placement' => 'top'])

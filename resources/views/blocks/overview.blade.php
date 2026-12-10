@@ -1,3 +1,6 @@
+@if ($block->preview)
+	@include('blocks.previews.preview-overview')
+@else
 <!-- overview  -->
 <section
     data-gsap-anim="section"
@@ -159,3 +162,4 @@
         </div>
     </div>
 </section>
+@endif

@@ -1,3 +1,6 @@
+@if ($block->preview)
+	@include('blocks.previews.preview-partnership')
+@else
 <!--- partnership --->
 
 <section data-gsap-anim="section" @if(!empty($section_id)) id="{{ $section_id }}" 
@@ -43,6 +46,7 @@
         </div>
         @endif
     </div>
-<img class="absolute -right-210 top-1/2 -translate-y-1/2 w-400 h-full max-h-none pointer-events-none z-0" src="/wp-content/uploads/2026/08/rk.svg" />
+<img class="absolute -right-210 top-1/2 -translate-y-1/2 w-400 h-full max-h-none pointer-events-none z-0" src="{{ get_template_directory_uri() }}/resources/images/rk.svg" />
 
 </section>
+@endif

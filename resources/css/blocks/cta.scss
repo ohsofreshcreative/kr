@@ -26,11 +26,11 @@
     }
 
     .__phone::before {
-        background-image: url('/wp-content/uploads/2026/08/phone.svg');
+        background-image: url('@images/phone.svg');
     }
 
     .__mail::before {
-        background-image: url('/wp-content/uploads/2026/08/mail.svg');
+        background-image: url('@images/mail.svg');
     }
 
     .__contact-default {

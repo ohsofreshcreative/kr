@@ -1,3 +1,2 @@
-<div id="tresc" class="__entry">
-	{!! apply_filters('the_content', get_the_content()) !!}
-</div>
+{{-- Oferta indywidualna: ten sam szablon sekcji co oferta dla firm (bez wypełnionych sekcji — treść wpisu). --}}
+@include('partials.content-single-offer')

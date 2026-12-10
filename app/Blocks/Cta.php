@@ -27,15 +27,6 @@ class Cta extends Block
 
         $cta
             ->setLocation('block', '==', 'acf/cta')
-            ->addText('block-title', [
-                'label' => 'Tytuł bloku (podgląd w adminie)',
-                'required' => 0,
-            ])
-            ->addAccordion('accordion1', [
-                'label' => 'Wezwanie do działania',
-                'open' => false,
-                'multi_expand' => true,
-            ])
 
             /*--- EDYCJA TREŚCI I WARIANTU ---*/
             ->addTab('Treść i Wariant', ['placement' => 'top'])

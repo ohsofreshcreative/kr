@@ -29,15 +29,6 @@ class Solutions extends Block
 
 		$solutions
 			->setLocation('block', '==', 'acf/solutions') // ważne!
-			->addText('block-title', [
-				'label' => 'Tytuł',
-				'required' => 0,
-			])
-			->addAccordion('accordion1', [
-				'label' => 'W czym pomagam',
-				'open' => false,
-				'multi_expand' => true,
-			])
 			/*--- GROUP ---*/
 			->addTab('Elementy', ['placement' => 'top'])
 			->addGroup('g_solutions', ['label' => ''])

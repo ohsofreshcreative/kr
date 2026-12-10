@@ -1,113 +1,124 @@
+{{--
+  Archiwum kategorii wpisów (Wiedza) — frame Figmy „Blog” 71750:6379.
+  Jeden widok dla każdej kategorii: banner (pola kategorii z app/setup.php: category_header,
+  category_description, category_image), zakładki kategorii (linki, kategoria „wiedza” = „Wszystkie”),
+  karty wpisów z głównej pętli z paginacją, CTA (Opcje + nadpisanie z app/Fields/PostCategory.php).
+--}}
 @extends('layouts.app')
 
-@section('content')
-
 @php
-$term = get_queried_object();
-$categories = get_categories();
-$category_header = get_field('category_header', $term);
-$category_description = get_field('category_description', $term);
-$category_image = get_field('category_image', $term);
-$cta = get_field('g_octa', 'option');
-$form = !empty($cta['shortcode']);
-$unique_id = 'clip_'.uniqid();
+  $term = get_queried_object();
+  $termRef = $term instanceof \WP_Term ? $term : null;
+  $base = ['section_id' => null, 'section_class' => null, 'sectionClass' => '!mt-0'];
+
+  $field = fn (string $name) => $termRef ? get_field($name, $termRef) : null;
+  $categoryImage = $field('category_image');
+  $description = $field('category_description') ?: ($termRef ? term_description($termRef) : '');
+
+  $banner = [
+    'title' => $field('category_header') ?: ($termRef ? html_entity_decode($termRef->name, ENT_QUOTES, 'UTF-8') : ''),
+    'text' => $description ? wpautop($description) : null,
+    'icon_top' => !empty($categoryImage['url'])
+      ? $categoryImage
+      : ['url' => '/wp-content/uploads/2026/08/book.svg', 'alt' => ''],
+  ];
+
+  $categories = collect(get_categories(['hide_empty' => false]))
+    ->sortByDesc(fn ($category) => $category->slug === 'wiedza');
+
+  $allCategory = get_category_by_slug('wiedza');
+  $allUrl = $allCategory ? get_category_link($allCategory) : home_url('/');
+
+  $g_octa = get_field('g_octa', 'option') ?: [];
+  if ($ctaHeader = $field('cta_header')) {
+    $g_octa['header'] = $ctaHeader;
+  }
+  if ($ctaTxt = $field('cta_txt')) {
+    $g_octa['txt'] = $ctaTxt;
+  }
 @endphp
 
-<div class="hero category-header relative bg-primary-900 overflow-hidden">
-    <img class="__bg-shape absolute pointer-events-none z-0 max-w-none bottom-0 left-1/2 -translate-x-1/2 translate-y-[70%] w-[85vw] max-w-[360px] h-auto lg:bottom-auto lg:top-1/2 lg:right-0 lg:left-auto lg:translate-x-1/2 lg:-translate-y-1/2 lg:w-auto lg:h-[180%] lg:max-w-none" src="/wp-content/uploads/2026/08/circle-white.svg" alt="" />
-    <div class="__wrapper c-main relative z-10 md:pt-60 pt-30 pb-16 lg:pb-20">
-        <div data-gsap-element="bread" class="__breadcrumb mb-16">
-            @if(function_exists('yoast_breadcrumb'))
-            {!! yoast_breadcrumb('<p id="breadcrumbs">','</p>') !!}
-            @endif
-        </div>
-        <div class="__content w-full md:w-2/3 lg:w-1/2 relative">
-            <img class="h-20 lg:h-32 w-auto pointer-events-none absolute z-10 -top-10 right-0 lg:-top-20 lg:right-auto lg:-left-50" src="/wp-content/uploads/2026/08/book.svg" alt="" />
-            <h2 class="text-white m-header relative z-10">
-                Wiedza, która pomaga lepiej rozumieć ludzi, zespoły i rozwój zawodowy.
-            </h2>
-        </div>
-    </div>
-</div>
+@section('content')
+  <div class="post-category">
+    @include('blocks.banner', array_merge($base, [
+      'sectionClass' => '',
+      'g_banner' => $banner,
+      'bgshape' => true,
+      'background' => 'none',
+    ]))
 
-<div class="bg-secondary-600 -spt -spb">
-    <div class="c-main flex justify-center mb-10">
-        <div class="inline-flex max-w-full bg-white p-2 radius overflow-hidden">
+    {{-- Entries 71750:6409: tło secondary-600, zakładki 217×48 w boksie secondary, karty 3 × 405 px --}}
+    <section data-gsap-anim="section" class="b-post-category relative section-olive-green -spt -spb">
+      @if($categories->isNotEmpty())
+        {{-- mb na zewnętrznym elemencie: .c-main ma margin 0 auto, który nadpisuje mb-* --}}
+        <nav class="mb-16" aria-label="Kategorie wpisów">
+        <div class="c-main flex justify-center">
+          <div class="inline-flex max-w-full bg-secondary p-2 radius overflow-hidden">
             <div class="swiper category-swiper w-full">
-                <div class="swiper-wrapper flex-nowrap">
-                    @php
-                        $sorted_categories = collect($categories)->sortByDesc(function($cat) {
-                            return $cat->slug === 'wiedza';
-                        });
-                    @endphp
-                    @foreach($sorted_categories as $category)
-                        @php
-                            $active = (int) $term->term_id === (int) $category->term_id;
-                        @endphp
-                        <div class="swiper-slide !w-auto !h-auto shrink-0">
-                            <a href="{{ get_category_link($category->term_id) }}" @class([
-                                'px-6 py-3 radius transition flex items-center justify-center whitespace-nowrap',
-                                'bg-primary-500 !text-white' => $active,
-                                'bg-white text-primary-500 hover:bg-primary hover:text-white' => !$active,
-                            ])>
-                                {{ $category->slug === 'wiedza' ? 'Wszystkie' : $category->name }}
-                            </a>
-                        </div>
-                    @endforeach
-                </div>
+              <div class="swiper-wrapper flex-nowrap xl:gap-2">
+                @foreach($categories as $category)
+                  @php($active = $termRef && (int) $termRef->term_id === (int) $category->term_id)
+                  <div class="swiper-slide !w-auto !h-auto shrink-0">
+                    <a
+                      href="{{ get_category_link($category->term_id) }}"
+                      @if($active) aria-current="page" @endif
+                      @class([
+                        'flex items-center justify-center min-h-12 min-w-54.25 px-6 radius whitespace-nowrap transition-colors',
+                        'bg-primary !text-white' => $active,
+                        'text-body hover:bg-primary-100' => !$active,
+                      ])>
+                      {{ $category->slug === 'wiedza' ? 'Wszystkie' : html_entity_decode($category->name, ENT_QUOTES, 'UTF-8') }}
+                    </a>
+                  </div>
+                @endforeach
+              </div>
             </div>
+          </div>
         </div>
-    </div>
+        </nav>
+      @endif
 
-    @if (have_posts())
-    <div class="__posts c-main !mt-10 posts grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        @while (have_posts()) @php(the_post())
-            @includeFirst(['partials.content-' . get_post_type(), 'partials.content'])
-        @endwhile
-    </div>
-    {!! the_posts_pagination() !!}
-    @else
-    <div class="mt-20 mb-20">
-        <div class="c-main">
-            <h3>Brak wpisów w tej kategorii.</h3>
-            <a class="main-btn m-btn" href="/wszystkie-wpisy/">Sprawdź wszystkie wpisy</a>
-        </div>
-    </div>
-    @endif
-</div>
-<!-- cta  -->
-<section class="relative overflow-hidden bg-primary-900 py-20">
-@if (!empty($cta['image']['url']))
-<figure class="absolute inset-0 m-0 z-0">
-    <img src="{{ $cta['image']['url'] }}" alt="" class="w-full h-full object-cover object-right">
-</figure>
-@endif
-    <div class="absolute inset-0 bg-primary-900/80"></div>
-    <div class="__inside c-main grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10 lg:gap-12 relative z-20 items-stretch">
-        <div class="__content h-full radius bg-card-100 p-10 relative flex flex-col">
-            @if (!empty($cta['header']))
-                <p data-gsap-element="header" class="block text-h4 !m-header mb-6">{{ $cta['header'] }}</p>
-            @endif
-            @if (!empty($cta['txt']))
-                <div data-gsap-element="txt" class="mb-6">{!! $cta['txt'] !!}</div>
-            @endif
-            @if (!empty($cta['phone']))
-                <p data-gsap-element="phone" class="block __phone mb-2">{{ $cta['phone'] }}</p>
-            @endif
-            @if (!empty($cta['mail']))
-                <p data-gsap-element="mail" class="block __mail">{{ $cta['mail'] }}</p>
-            @endif
-            <img class="w-70 bottom-2 right-4 z-0 absolute pointer-events-none" src="/wp-content/uploads/2026/08/large_phone.svg" alt="" />
-        </div>
-        @if ($form)
-            <div data-gsap-element="form" class="h-full bg-secondary radius p-10 flex flex-col">
-                @if (!empty($cta['title']))
-                    <h4 class="!text-primary mb-4">{!! $cta['title'] !!}</h4>
-                @endif
-                {!! do_shortcode($cta['shortcode']) !!}
-            </div>
+      <div class="c-main">
+        @if(have_posts())
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-center">
+            @while(have_posts()) @php(the_post())
+              <article data-gsap-element="card" @php(post_class('h-full'))>
+                <a href="{{ get_permalink() }}" class="group flex flex-col h-full bg-secondary radius p-8">
+                  @if(has_post_thumbnail())
+                    <div class="overflow-hidden radius mb-8">
+                      {!! get_the_post_thumbnail(null, 'large', ['class' => 'w-full h-44 object-cover transition-transform duration-300 group-hover:scale-105', 'alt' => '']) !!}
+                    </div>
+                  @endif
+                  <h2 class="text-h7 m-0 mb-6 transition-colors group-hover:text-primary">
+                    {{ html_entity_decode(get_the_title(), ENT_QUOTES, 'UTF-8') }}
+                  </h2>
+                  <span class="mt-auto inline-flex items-center gap-2 text-base text-body">
+                    Przeczytaj historię
+                    <x-icon.arrow-right class="__arrow w-3" />
+                  </span>
+                </a>
+              </article>
+            @endwhile
+          </div>
+
+          <div class="mt-12">
+            {!! get_the_posts_pagination() !!}
+          </div>
+        @else
+          <div class="text-center">
+            <p class="text-h6 m-0 mb-8">Brak wpisów w tej kategorii.</p>
+            <x-button :href="$allUrl" variant="primary">Sprawdź wszystkie wpisy</x-button>
+          </div>
         @endif
-    </div>
-</section>
+      </div>
+    </section>
 
+    @include('blocks.cta', array_merge($base, [
+      'g_octa' => $g_octa,
+      'form' => true,
+      'variant' => 'default',
+      'person_avatar' => null,
+      'background' => 'none',
+    ]))
+  </div>
 @endsection

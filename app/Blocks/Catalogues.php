@@ -27,18 +27,20 @@ class Catalogues extends Block
 
 		$catalogues
 			->setLocation('block', '==', 'acf/catalogues')
-			->addText('block-title', [
-				'label' => 'Tytuł',
-				'required' => 0,
-			])
-			->addAccordion('accordion1', [
-				'label' => 'Katalogi',
-				'open' => false,
-				'multi_expand' => true,
-			])
 
 			/*--- TAB #2 ---*/
 			->addTab('Grupy katalogów', ['placement' => 'top'])
+			->addSelect('layout', [
+				'label' => 'Układ',
+				'instructions' => 'Siatka — kafelki z miniaturą PDF; Lista — wiersze z nazwą i przyciskiem „Podgląd” (np. certyfikaty, referencje).',
+				'choices' => [
+					'grid' => 'Siatka',
+					'list' => 'Lista',
+				],
+				'default_value' => 'grid',
+				'ui' => 0,
+				'allow_null' => 0,
+			])
 			->addRepeater('r_catalogues', [
 				'label' => 'Grupy katalogów',
 				'layout' => 'block',
@@ -116,6 +118,8 @@ class Catalogues extends Block
 					'section-brand' => 'Marki',
 					'section-gradient' => 'Gradient',
 					'section-dark' => 'Ciemne',
+					'section-lighter' => 'Jasnozielone',
+					'section-olive-green' => 'Tło oliwkowe',
 				],
 				'default_value' => 'none',
 				'ui' => 0,
@@ -131,6 +135,7 @@ class Catalogues extends Block
             'g_catalogues' => get_field('g_catalogues'),
             'catalogues_header' => get_field('catalogues_header'),
             'r_catalogues' => get_field('r_catalogues'),
+            'layout' => get_field('layout') ?: 'grid',
             'enable_filters' => get_field('enable_filters'),
 
             'section_id' => get_field('section_id'),

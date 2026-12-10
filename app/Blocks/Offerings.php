@@ -29,13 +29,6 @@ class Offerings extends Block
 
 		$offerings
 			->setLocation('block', '==', 'acf/offerings')
-			->addText('block-title', [
-				'label' => 'Tytuł',
-			])
-			->addAccordion('accordion1', [
-				'label' => 'Oferta',
-				'open' => false,
-			])
 			->addTab('Elementy', [
 				'placement' => 'top'
 			])
@@ -97,6 +90,10 @@ class Offerings extends Block
 				'label' => 'Większy odstęp',
 				'ui' => 1,
 			])
+			->addTrueFalse('grid', [
+				'label' => 'Wszystkie elementy w siatce (bez slidera)',
+				'ui' => 1,
+			])
 			->addSelect('background', [
 				'label' => 'Kolor tła',
 				'choices' => [
@@ -107,6 +104,7 @@ class Offerings extends Block
 					'section-gradient' => 'Gradient',
 					'section-dark' => 'Ciemne',
 					'bg-card-100' => 'Kremowa zieleń',
+					'section-olive-green' => 'Oliwkowa zieleń',
 				],
 				'default_value' => 'none',
 			]);
@@ -150,7 +148,6 @@ class Offerings extends Block
 
 		$fields = [
 			'g_offerings' => get_field('g_offerings'),
-			'block_title' => get_field('block-title'),
 			'button' => get_field('button'),
 			'offer_items' => $this->formatItems($offers),
 			'private_items' => $this->formatItems($private),
@@ -161,6 +158,7 @@ class Offerings extends Block
 			'wide' => (bool) get_field('wide'),
 			'nomt' => (bool) get_field('nomt'),
 			'gap' => (bool) get_field('gap'),
+			'grid' => (bool) get_field('grid'),
 			'background' => get_field('background') ?: 'none',
 		];
 
@@ -184,14 +182,14 @@ class Offerings extends Block
 
 		foreach ($posts as $post) {
 
-			$thumb_id = get_post_thumbnail_id($post->ID);
+			$icon = get_field('offer_icon', $post->ID);
 
 			$items[] = [
 				'id' => $post->ID,
 				'title' => $post->post_title,
 				'url' => get_permalink($post->ID),
-				'icon_url' => $thumb_id ? wp_get_attachment_image_url($thumb_id, 'full') : null,
-				'icon_alt' => $thumb_id ? get_post_meta($thumb_id, '_wp_attachment_image_alt', true) : '',
+				'icon_url' => $icon['url'] ?? null,
+				'icon_alt' => $icon['alt'] ?? '',
 			];
 
 		}

@@ -29,15 +29,6 @@ class Experience extends Block
 
 		$experience
 			->setLocation('block', '==', 'acf/experience') // ważne!
-			->addText('block-title', [
-				'label' => 'Tytuł',
-				'required' => 0,
-			])
-			->addAccordion('accordion1', [
-				'label' => 'Doświadczenie',
-				'open' => false,
-				'multi_expand' => true,
-			])
 			/*--- GROUP ---*/
 			->addTab('Elementy', ['placement' => 'top'])
 			->addGroup('g_experience', ['label' => ''])

@@ -27,15 +27,6 @@ class Split extends Block
 
 		$split
 			->setLocation('block', '==', 'acf/split') // ważne!
-			->addText('block-title', [
-				'label' => 'Tytuł',
-				'required' => 0,
-			])
-			->addAccordion('accordion1', [
-				'label' => 'Tytuł i lista',
-				'open' => false,
-				'multi_expand' => true,
-			])
 			/*--- TAB #1 ---*/
 			->addTab('Treści', ['placement' => 'top'])
 			->addGroup('g_split', ['label' => ''])

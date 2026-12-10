@@ -27,15 +27,6 @@ class Slider extends Block
 
 		$slider
 			->setLocation('block', '==', 'acf/slider')
-			->addText('block-title', [
-				'label' => 'Tytuł',
-				'required' => 0,
-			])
-			->addAccordion('accordion1', [
-				'label' => 'Slider - Oferta',
-				'open' => false,
-				'multi_expand' => true,
-			])
 			->addTab('Treści', ['placement' => 'top'])
 			->addText('title', ['label' => 'Tytuł'])
 			->addWysiwyg('text', [
@@ -89,6 +80,7 @@ class Slider extends Block
 					'section-gradient'  => 'Gradient',
 					'section-dark'      => 'Ciemne',
 					'section-light-green' => 'Jasno zielone',
+					'section-bg' => 'Jasna zieleń 50',
 				],
 				'default_value' => 'none',
 				'ui' => 0,

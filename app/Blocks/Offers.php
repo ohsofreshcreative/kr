@@ -29,15 +29,6 @@ class Offers extends Block
 
 		$offers
 			->setLocation('block', '==', 'acf/offers')
-			->addText('block-title', [
-				'label' => 'Tytuł',
-				'required' => 0,
-			])
-			->addAccordion('accordion1', [
-				'label' => 'Oferta',
-				'open' => false,
-				'multi_expand' => true,
-			])
 			->addTab('Elementy', ['placement' => 'top'])
 			->addGroup('g_offers', ['label' => ''])
 			->addText('title', ['label' => 'Tytuł'])
@@ -55,7 +46,7 @@ class Offers extends Block
 			])
 			->addRelationship('selected_personal_items', [
 				'label' => 'Wybrane oferty indywidualne',
-				'post_type' => ['personal'],
+				'post_type' => ['private_offer'],
 				'filters' => ['search'],
 				'return_format' => 'object',
 			])
@@ -153,7 +144,7 @@ class Offers extends Block
 			$posts_personal = $selected_personal;
 		} else {
 			$personal_query = new \WP_Query([
-				'post_type'      => 'personal',
+				'post_type'      => 'private_offer',
 				'post_parent'    => 0,
 				'posts_per_page' => -1,
 				'orderby'        => 'menu_order',
@@ -168,7 +159,6 @@ class Offers extends Block
 
 		$fields = [
 			'g_offers'       => get_field('g_offers'),
-			'block_title'    => get_field('block-title'),
 			'button'         => get_field('button'),
 			'offer_items'    => $offer_items,
 			'personal_items' => $personal_items,

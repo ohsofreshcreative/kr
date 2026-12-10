@@ -1,3 +1,6 @@
+@if ($block->preview)
+	@include('blocks.previews.preview-cta')
+@else
 <!-- cta  -->
 <section
 	data-gsap-anim="section"
@@ -74,7 +77,7 @@
 					</a>
 					@endif
 				</div>
-				<img class="w-64 -bottom-6 -right-6 z-0 absolute opacity-30 pointer-events-none " src="/wp-content/uploads/2026/08/large_phone.svg" alt="" />
+				<img class="w-64 -bottom-6 -right-6 z-0 absolute pointer-events-none " src="{{ get_template_directory_uri() }}/resources/images/large_phone.svg" alt="" />
 				@endif
 			</div>
 			@if ($form)
@@ -91,3 +94,4 @@
 		</div>
 	</div>
 </section>
+@endif

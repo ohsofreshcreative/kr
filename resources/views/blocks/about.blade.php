@@ -1,3 +1,6 @@
+@if ($block->preview)
+	@include('blocks.previews.preview-about')
+@else
 <!--- about -->
 <section
     data-gsap-anim="section"
@@ -14,7 +17,7 @@
             @if (!empty($g_about['image']['url']))
             <div data-gsap-element="img" class="__img  relative">
                 <div class="absolute  -top-14 -right-14  w-28 h-28 rounded-full bg-primary-200 z-20 pointer-events-none"></div>
-<img src="/wp-content/uploads/2026/08/circle.svg" alt="" class="absolute -left-40 top-1/2 -translate-y-1/2 w-164  h-auto pointer-events-none z-0 ">
+<img src="{{ get_template_directory_uri() }}/resources/images/circle.svg" alt="" class="absolute -left-40 top-1/2 -translate-y-1/2 w-164  h-auto pointer-events-none z-0 ">
                 <figure class="w-full h-104 md:h-186 m-0 relative z-10 overflow-hidden radius-img ">
                     <picture class="w-full h-full">
                         <img class="w-full h-full object-cover " src="{{ $g_about['image']['url'] }}" alt="{{ $g_about['image']['alt'] ?? '' }}" loading="lazy">
@@ -49,7 +52,6 @@
                     <x-button
                         :href="$g_about['button1']['url']"
                         variant="primary"
-                        class="rounded-full px-8 py-3.5"
                         data-gsap-element="btn">
                         {{ $g_about['button1']['title'] ?? $g_about['button1']['text'] }}
                     </x-button>
@@ -59,7 +61,6 @@
                     <x-button
                         :href="$g_about['button2']['url']"
                         variant="secondary"
-                        class="rounded-full px-8 py-3.5"
                         data-gsap-element="btn">
                         {{ $g_about['button2']['title'] ?? $g_about['button2']['text'] }}
                     </x-button>
@@ -73,3 +74,4 @@
     </div>
 
 </section>
+@endif

@@ -1,3 +1,6 @@
+@if ($block->preview)
+	@include('blocks.previews.preview-impact')
+@else
 <!--- impact -->
 
 <section
@@ -20,6 +23,11 @@
 				<h2 data-gsap-element="header" class="text-h4 text-white">
 					{{ $g_impact['header'] }}
 				</h2>
+			@endif
+			@if(!empty($g_impact['text']))
+				<div data-gsap-element="txt" class="text-white mt-4">
+					{!! $g_impact['text'] !!}
+				</div>
 			@endif
 		</div>
 		<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -74,10 +82,11 @@
 	</div>
     <img
         class="absolute top-1/2 md:-left-60 -left-100  -translate-y-1/2 max-w-none w-200 h-auto pointer-events-none z-0"
-        src="/wp-content/uploads/2026/08/kr.svg"
+        src="{{ get_template_directory_uri() }}/resources/images/kr.svg"
         alt="" />
 		    <img
         class="absolute  -right-160 w-200 z-2 -top-90 h-auto pointer-events-none z-0"
         src="/wp-content/uploads/2026/08/rk-linear.svg"
         alt="" />
 </section>
+@endif

@@ -1,3 +1,6 @@
+@if ($block->preview)
+	@include('blocks.previews.preview-offerings')
+@else
 <!-- offerings -->
 <section
 	data-gsap-anim="section"
@@ -21,64 +24,54 @@
 			@endif
 		</div>
 		@endif
+		@php
+			$categories = [
+				['header' => 'Oferta dla firm', 'items' => $offer_items],
+				['header' => 'Oferta dla klientów indywidualnych', 'items' => $private_items],
+			];
+		@endphp
 		<div class="w-full flex flex-col gap-8 md:gap-10">
-			@if (!empty($offer_items))
-			<div data-gsap-element="card" class="__category-card bg-white radius p-8 md:p-12   flex flex-col items-center text-center w-full">
-				<h3 data-gsap-element="header" class="mb-10">Oferta dla firm</h3>
-				<div class="swiper offerings-swiper w-full overflow-hidden">
+			@foreach ($categories as $category)
+			@if (!empty($category['items']))
+			<div data-gsap-element="card" class="__category-card bg-white radius p-8 md:p-12 flex flex-col items-center text-center w-full">
+				<h3 data-gsap-element="header" class="mb-10">{{ $category['header'] }}</h3>
+				<div @class([
+					'w-full',
+					'__grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-11 items-center' => $grid,
+					'swiper offerings-swiper overflow-hidden' => !$grid,
+				])>
+					@if (!$grid)
 					<div class="swiper-wrapper">
-						@foreach ($offer_items as $item)
-						<a href="{{ $item['url'] }}" class="swiper-slide group flex flex-col items-center h-full">
+					@endif
+						@foreach ($category['items'] as $item)
+						<a href="{{ $item['url'] }}" @class([
+							'group flex flex-col items-center',
+							'swiper-slide h-full' => !$grid,
+						])>
 
 							<div class="flex flex-col items-center w-full">
 
-								<div class="md:w-28 md:h-28 rounded-full bg-primary flex items-center justify-center p-4 mb-4 transition-transform duration-300 group-hover:scale-102">
+								<div class="md:w-28 md:h-28 rounded-full bg-primary flex items-center justify-center p-4 mb-4">
 									@if (!empty($item['icon_url']))
 									<img src="{{ $item['icon_url'] }}" alt="{{ $item['icon_alt'] ?: $item['title'] }}" class="w-12 h-12 object-contain">
 									@endif
 								</div>
-								<h4 class="text-h7 text-black/80 min-h-[56px] flex items-start justify-center">
+								<h4 class="text-h7 text-black/80 min-h-14 flex items-start justify-center">
 									{{ $item['title'] }}
 								</h4>
 							</div>
 							<div class="mt-auto pt-4 w-full flex justify-center group-hover:translate-x-1 transition-transform duration-300">
-								<img src="/wp-content/uploads/2026/08/green-arrow.svg">
+								<img src="{{ get_template_directory_uri() }}/resources/images/green-arrow.svg" alt="">
 							</div>
 						</a>
 						@endforeach
+					@if (!$grid)
 					</div>
+					@endif
 				</div>
 			</div>
 			@endif
-			@if (!empty($private_items))
-			<div data-gsap-element="card" class="__category-card bg-white radius p-8 md:p-12  flex flex-col items-center text-center w-full">
-				<h3 data-gsap-element="header" class="mb-10">Oferta dla klientów prywatnych</h3>
-				<div class="swiper offerings-swiper w-full overflow-hidden">
-					<div class="swiper-wrapper">
-						@foreach ($private_items as $item)
-						<a href="{{ $item['url'] }}" class="swiper-slide group flex flex-col items-center h-full">
-
-							<div class="flex flex-col items-center w-full">
-
-								<div class="md:w-28 md:h-28 rounded-full bg-primary flex items-center justify-center p-4 mb-4 transition-transform duration-300 group-hover:scale-102">
-
-									@if (!empty($item['icon_url']))
-									<img src="{{ $item['icon_url'] }}" alt="{{ $item['icon_alt'] ?: $item['title'] }}" class="w-12 h-12 object-contain">
-									@endif
-								</div>
-								<h4 class="text-h7 text-black/80 min-h-[56px] flex items-start justify-center">
-									{{ $item['title'] }}
-								</h4>
-							</div>
-							<div class="mt-auto pt-4 w-full flex justify-center group-hover:translate-x-1 transition-transform duration-300">
-								<img src="/wp-content/uploads/2026/08/green-arrow.svg">
-							</div>
-						</a>
-						@endforeach
-					</div>
-				</div>
-			</div>
-			@endif
+			@endforeach
 		</div>
 		@if (!empty($button['url']))
 		<div class="mt-10 md:mt-14">
@@ -94,3 +87,4 @@
 		@endif
 	</div>
 </section>
+@endif

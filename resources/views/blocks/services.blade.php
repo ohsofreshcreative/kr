@@ -1,3 +1,6 @@
+@if ($block->preview)
+	@include('blocks.previews.preview-services')
+@else
 <!-- services -->
 <section
     data-gsap-anim="section"
@@ -44,7 +47,7 @@
                                 </h4>
                             </div>
                             <div class="mt-auto pt-4 w-full flex justify-center group-hover:translate-x-1 transition-transform duration-300">
-                                <img src="/wp-content/uploads/2026/08/green-arrow.svg" alt="arrow">
+                                <img src="{{ get_template_directory_uri() }}/resources/images/green-arrow.svg" alt="arrow">
                             </div>
                         </a>
                         @endforeach
@@ -76,7 +79,7 @@
                                     </h4>
                                 </div>
                                 <div class="mt-auto pt-4 w-full flex justify-center group-hover:translate-x-1 transition-transform duration-300">
-                                    <img src="/wp-content/uploads/2026/08/green-arrow.svg" alt="arrow">
+                                    <img src="{{ get_template_directory_uri() }}/resources/images/green-arrow.svg" alt="arrow">
                                 </div>
                             </a>
                             @endforeach
@@ -88,3 +91,4 @@
         </div>
     </div>
 </section>
+@endif

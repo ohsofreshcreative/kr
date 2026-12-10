@@ -29,15 +29,6 @@ class proces extends Block
 
 		$proces
 			->setLocation('block', '==', 'acf/proces')
-			->addText('block-title', [
-				'label' => 'Tytuł',
-				'required' => 0,
-			])
-			->addAccordion('accordion1', [
-				'label' => 'Treść oraz zdjęcie (proces)',
-				'open' => false,
-				'multi_expand' => true,
-			])
 
 			->addTab('Elementy', ['placement' => 'top'])
 			->addGroup('g_proces', ['label' => ''])
@@ -90,6 +81,11 @@ class proces extends Block
         'bg-card-300' => 'Zieleń 300',
         'bg-card-400' => 'Zieleń 400',
         'bg-card-500' => 'Zieleń 500',
+        'bg-secondary' => 'Secondary (EEFFDB)',
+        'bg-primary-50' => 'Primary 50 (E3F0D5)',
+        'bg-primary-100' => 'Primary 100 (C6DFAD)',
+        'bg-primary-200' => 'Primary 200 (B8D696)',
+        'bg-primary-300' => 'Primary 300 (96B773)',
     ],
     'default_value' => 'bg-card-100',
 ])
