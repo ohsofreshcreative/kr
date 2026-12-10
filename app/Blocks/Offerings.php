@@ -183,13 +183,24 @@ class Offerings extends Block
 		foreach ($posts as $post) {
 
 			$icon = get_field('offer_icon', $post->ID);
+			$iconUrl = $icon['url'] ?? null;
+			$iconAlt = $icon['alt'] ?? '';
+
+			// Fallback: starsze treści trzymają ikonę jako obrazek wyróżniający (SVG) zamiast pola „Ikona”
+			if (!$iconUrl) {
+				$thumbId = get_post_thumbnail_id($post->ID);
+				if ($thumbId && get_post_mime_type($thumbId) === 'image/svg+xml') {
+					$iconUrl = wp_get_attachment_image_url($thumbId, 'full') ?: wp_get_attachment_url($thumbId);
+					$iconAlt = get_post_meta($thumbId, '_wp_attachment_image_alt', true);
+				}
+			}
 
 			$items[] = [
 				'id' => $post->ID,
 				'title' => $post->post_title,
 				'url' => get_permalink($post->ID),
-				'icon_url' => $icon['url'] ?? null,
-				'icon_alt' => $icon['alt'] ?? '',
+				'icon_url' => $iconUrl,
+				'icon_alt' => $iconAlt,
 			];
 
 		}
