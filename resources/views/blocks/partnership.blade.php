@@ -1,4 +1,4 @@
-@if ($block->preview)
+@if (!empty($block->preview))
 	@include('blocks.previews.preview-partnership')
 @else
 <!--- partnership --->

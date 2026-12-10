@@ -50,17 +50,26 @@
 
 	$hasSections = !empty($r_cards) || !empty($g_mission['header']) || !empty($r_before)
 		|| !empty($r_proces) || !empty($g_effect['header']) || !empty($r_faq);
+
+	// Oferta zbudowana z bloków ACF w treści wpisu (bez sekcji) — bloki renderujemy na pełną szerokość,
+	// a baner szablonu pomijamy, gdy treść ma własny blok banera (inaczej byłyby dwa banery).
+	$hasBlockContent = !$hasSections && preg_match('/<!-- wp:acf\//', get_post()->post_content ?? '');
+	$contentHasBanner = $hasBlockContent && has_block('acf/banner', get_post());
 @endphp
 
 <article @php(post_class('offer-single'))>
+	@unless($contentHasBanner)
 	@include('blocks.banner', array_merge($base, [
 		'sectionClass' => '',
 		'g_banner' => $banner,
 		'bgshape' => true,
 		'background' => 'none',
 	]))
+	@endunless
 
-	@if(!$hasSections)
+	@if($hasBlockContent)
+		{!! apply_filters('the_content', get_the_content()) !!}
+	@elseif(!$hasSections)
 	<div id="tresc" class="__entry c-main section-py">
 		{!! apply_filters('the_content', get_the_content()) !!}
 	</div>
