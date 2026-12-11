@@ -341,8 +341,8 @@
 	flex-wrap: wrap;
 	gap: 8px 12px;
 	padding: 9px 14px;
-	border-bottom: 1px solid var(--pv-line);
-	background: var(--pv-soft);
+	border-bottom: 1px solid rgb(var(--p-800));
+	background: rgb(var(--p-700));
 }
 
 .editor-styles-wrapper .acf-preview__heading {
@@ -358,7 +358,7 @@
 	align-items: center;
 	gap: 8px;
 	margin: 0;
-	color: rgb(var(--p-700));
+	color: #fff;
 	font-size: 13px;
 	font-weight: 600;
 	line-height: 1.3;
@@ -516,6 +516,16 @@
 	margin: 0 0 0.35em !important;
 }
 
+/* Treść z WYSIWYG ma klasy typografii strony (np. text-h6) — w podglądzie zwykły mały tekst. */
+.editor-styles-wrapper .acf-preview__text,
+.editor-styles-wrapper .acf-preview__text * {
+	font-family: var(--txt) !important;
+	font-size: 12px !important;
+	font-weight: 400 !important;
+	line-height: 1.55 !important;
+	letter-spacing: 0 !important;
+}
+
 .editor-styles-wrapper .acf-preview__text--rich :is(h1, h2, h3, h4, h5, h6) {
 	color: var(--pv-ink);
 	font-size: 12.5px !important;
@@ -565,9 +575,9 @@
 	display: inline-flex;
 	align-items: center;
 	padding: 5px 13px;
-	border: 1px solid rgb(var(--primary));
+	border: 1px solid rgb(var(--p-800));
 	border-radius: 999px;
-	background: rgb(var(--primary));
+	background: rgb(var(--p-800));
 	color: #fff;
 	font-family: var(--btns-font);
 	font-size: 11px;
@@ -577,7 +587,7 @@
 
 .editor-styles-wrapper .acf-preview .acf-preview-button--ghost {
 	background: #fff;
-	color: rgb(var(--primary));
+	color: rgb(var(--p-800));
 }
 
 .editor-styles-wrapper .acf-preview .acf-preview-link {
